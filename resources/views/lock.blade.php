@@ -1,6 +1,14 @@
 @extends('layouts.app')
 
 @section('content')
+@if ($errors->any())
+<script>
+    try {
+        window.sessionStorage.removeItem('hustleos_tab_unlocked');
+    } catch (_) {}
+</script>
+@endif
+
 <x-hustle-boot target-label="ENTERING LOCK SCREEN" :force-skip="$errors->any()" />
 
 <div
@@ -31,6 +39,10 @@
                 return;
             }
             this.busy = true;
+            try {
+                window.sessionStorage.setItem('hustleos_tab_unlocked', '1');
+                window.sessionStorage.setItem('hustleos_boot_v4', '1');
+            } catch (_) {}
             this.$refs.pinForm.submit();
         }
     }"

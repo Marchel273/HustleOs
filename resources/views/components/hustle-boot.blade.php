@@ -1,6 +1,9 @@
 @props([
     'targetLabel' => 'ENTERING WORKSPACE',
     'forceSkip' => false,
+    'requiresLock' => false,
+    'lockEndpoint' => null,
+    'lockScreenUrl' => null,
 ])
 
 @if (! $forceSkip)
@@ -10,7 +13,17 @@
             var params = new URLSearchParams(window.location.search);
             var forceReplay = params.get('boot') === '1';
             var forceSkip = params.get('noboot') === '1';
-            var alreadyBooted = window.sessionStorage.getItem('hustleos_boot_v3') === '1';
+            var requiresLock = @js((bool) $requiresLock);
+            var tabUnlocked = window.sessionStorage.getItem('hustleos_tab_unlocked') === '1';
+            var alreadyBooted = window.sessionStorage.getItem('hustleos_boot_v4') === '1';
+
+            if (requiresLock && !tabUnlocked) {
+                window.__hustleRequiresLockAfterBoot = true;
+                window.__hustleShouldBoot = true;
+                document.documentElement.classList.add('hustle-booting');
+                return;
+            }
+
             if (!forceSkip && (forceReplay || !alreadyBooted)) {
                 window.__hustleShouldBoot = true;
                 document.documentElement.classList.add('hustle-booting');
@@ -26,11 +39,14 @@
         stage: 1,
         progress: 15,
         stageLabel: 'MATRIX IGNITION',
-        targetLabel: @js($targetLabel),
+        requiresLockRedirect: Boolean(window.__hustleRequiresLockAfterBoot),
+        targetLabel: window.__hustleRequiresLockAfterBoot ? 'ENTERING LOCK SCREEN' : @js($targetLabel),
+        lockEndpoint: @js($lockEndpoint ?? route('security.lock')),
+        lockScreenUrl: @js($lockScreenUrl ?? route('lock.show')),
         timers: [],
         init() {
             if (!this.active) {
-                document.documentElement.classList.remove('hustle-booting');
+                document.documentElement.classList.remove('hustle-booting', 'hustle-boot-portal');
                 return;
             }
             // Tahap 2: Wordmark Flow (0.7s - 1.4s)
@@ -50,21 +66,40 @@
                 this.stage = 4;
                 this.progress = 100;
                 this.stageLabel = this.targetLabel;
-                document.documentElement.classList.add('hustle-boot-portal');
+                if (!this.requiresLockRedirect) {
+                    document.documentElement.classList.add('hustle-boot-portal');
+                }
             }, 2300));
             this.timers.push(setTimeout(() => {
                 this.dismiss();
             }, 2680));
         },
-        dismiss() {
+        async dismiss() {
             if (!this.active || this.leaving) return;
             this.timers.forEach(t => clearTimeout(t));
             this.timers = [];
             this.leaving = true;
-            document.documentElement.classList.add('hustle-boot-portal');
+
             try {
-                window.sessionStorage.setItem('hustleos_boot_v3', '1');
+                window.sessionStorage.setItem('hustleos_boot_v4', '1');
             } catch (_) {}
+
+            if (this.requiresLockRedirect) {
+                try {
+                    const token = document.querySelector('meta[name=csrf-token]')?.getAttribute('content') || '';
+                    await fetch(this.lockEndpoint, {
+                        method: 'POST',
+                        headers: {
+                            'Accept': 'application/json',
+                            'X-CSRF-TOKEN': token,
+                        },
+                    });
+                } catch (_) {}
+                window.location.replace(this.lockScreenUrl + '?noboot=1');
+                return;
+            }
+
+            document.documentElement.classList.add('hustle-boot-portal');
             setTimeout(() => {
                 this.active = false;
                 document.documentElement.classList.remove('hustle-booting', 'hustle-boot-portal');
@@ -76,13 +111,13 @@
     x-cloak
     @keydown.window.escape="dismiss()"
     :class="leaving ? 'opacity-0 scale-[1.04] pointer-events-none' : 'opacity-100 scale-100'"
-    class="hustle-boot-overlay fixed inset-0 z-[100] flex flex-col items-center justify-center overflow-hidden font-sans px-6 transition-all duration-350 ease-out"
+    class="hustle-boot-overlay fixed inset-0 z-[9999] flex flex-col items-center justify-center overflow-hidden font-sans px-6 transition-all duration-350 ease-out"
     aria-label="HustleOS Intro"
 >
     {{-- Stage 4 Aurora Backdrop & Base Obsidian Surface --}}
     <div
         aria-hidden="true"
-        :style="stage >= 4 ? 'background-color: rgba(6, 9, 14, 0.48); backdrop-filter: blur(8px);' : 'background-color: #06090E;'"
+        :style="stage >= 4 && !requiresLockRedirect ? 'background-color: rgba(6, 9, 14, 0.48); backdrop-filter: blur(8px);' : 'background-color: #06090E;'"
         class="pointer-events-none absolute inset-0 transition-all duration-700"
     >
         {{-- Dua Sumber Cahaya Buram Besar (blur-[120px]) Di Balik Halftone Dot-Matrix --}}
@@ -97,56 +132,59 @@
     {{-- Lapisan Halftone Dot-Matrix Grid (6px x 6px, 1px dots rgba(255,255,255,0.22)) --}}
     <div
         aria-hidden="true"
-        :class="stage >= 4 ? 'opacity-0 scale-105' : 'opacity-100 scale-100'"
+        :class="stage >= 4 && !requiresLockRedirect ? 'opacity-0 scale-105' : 'opacity-100 scale-100'"
         class="boot-dot-matrix pointer-events-none absolute inset-0 transition-all duration-700 ease-out"
         style="background-color: transparent;"
     ></div>
 
     {{-- Top Telemetry Bar & Skip Control --}}
-    <div class="pointer-events-none absolute inset-x-0 top-0 z-30 flex items-center justify-between px-6 py-5 sm:px-10 text-[11px] font-mono tracking-widest text-slate-400">
+    <div class="pointer-events-none absolute inset-x-0 top-0 z-30 flex items-center justify-between px-6 py-5 sm:px-10 text-[11px] font-mono tracking-widest text-slate-300">
         <div class="flex items-center gap-2">
             <span class="h-2 w-2 rounded-full bg-[#2DD4BF] shadow-[0_0_10px_rgba(45,212,191,0.9)] animate-pulse"></span>
-            <span class="text-slate-200 font-semibold" x-text="`0${stage} // ${stageLabel}`"></span>
+            <span class="font-semibold text-slate-200" x-text="'0' + stage + ' // ' + stageLabel"></span>
         </div>
         <button
             type="button"
             @click="dismiss()"
-            class="pointer-events-auto inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-slate-900/75 px-3 py-1 text-[10px] font-sans font-semibold tracking-normal text-slate-300 hover:border-[#2DD4BF]/50 hover:text-white transition cursor-pointer"
+            class="pointer-events-auto inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-slate-900/80 px-3 py-1 text-[10px] font-sans font-semibold tracking-normal text-slate-200 hover:border-[#2DD4BF]/50 hover:text-white transition cursor-pointer"
         >
-            <span>Lewati Intro</span>
+            <span x-text="requiresLockRedirect ? 'Lanjut Lock' : 'Lewati Intro'"></span>
             <i class="fa-solid fa-forward-step text-[9px] text-[#34D399]"></i>
         </button>
     </div>
 
     {{-- Subtle Technical Frame Reticles --}}
-    <div aria-hidden="true" class="pointer-events-none absolute inset-5 sm:inset-8 border border-white/5 rounded-3xl z-10">
+    <div aria-hidden="true" class="pointer-events-none absolute inset-4 sm:inset-7 border border-white/5 rounded-3xl z-10">
         <span class="absolute -left-px -top-px h-4 w-4 border-l-2 border-t-2 border-[#2DD4BF]/55 rounded-tl-xl"></span>
         <span class="absolute -right-px -top-px h-4 w-4 border-r-2 border-t-2 border-[#2DD4BF]/55 rounded-tr-xl"></span>
         <span class="absolute -bottom-px -left-px h-4 w-4 border-b-2 border-l-2 border-slate-500/45 rounded-bl-xl"></span>
         <span class="absolute -bottom-px -right-px h-4 w-4 border-b-2 border-r-2 border-[#34D399]/55 rounded-br-xl"></span>
     </div>
 
-    {{-- Center Sequence Stage (0.0s - 3.0s) --}}
-    <div class="relative z-20 flex flex-col items-center justify-center text-center min-h-[180px]">
-        {{-- Tahap 1 (0.0s - 0.6s): Ignition Vector Monogram H + Micro Light Particles --}}
+    {{-- Center Sequence Stage (Vertical Stack: Zero Overlap Between Squircle Icon & Wordmark) --}}
+    <div class="relative z-20 flex flex-col items-center justify-center text-center max-w-xl w-full">
+        {{-- Tahap 1+: Squircle App Icon Positioned Cleanly Above Wordmark --}}
         <div
-            :class="stage === 1 ? 'opacity-100 scale-100' : 'opacity-0 scale-125 pointer-events-none'"
-            class="absolute inset-0 flex items-center justify-center transition-all duration-400"
+            :class="stage >= 2 ? 'scale-95 translate-y-0 opacity-100' : 'scale-105 translate-y-4 opacity-100'"
+            class="relative mb-5 flex items-center justify-center transition-all duration-500 ease-out"
         >
-            <div class="relative flex items-center justify-center">
-                <x-hustle-logo variant="icon" :animated="true" sizeClass="h-24 w-24 sm:h-28 sm:w-28" />
-                {{-- Light Particles Streaking Left -> Right --}}
-                <span class="boot-particle absolute left-0 top-1/2 h-1.5 w-1.5 rounded-full bg-[#ECFEFF] shadow-[0_0_12px_#2DD4BF]" style="--p-delay: 0.06s;"></span>
-                <span class="boot-particle absolute left-4 top-2/3 h-1 w-1 rounded-full bg-[#2DD4BF] shadow-[0_0_10px_#10B981]" style="--p-delay: 0.16s;"></span>
-                <span class="boot-particle absolute left-8 top-1/3 h-1 w-1 rounded-full bg-white shadow-[0_0_10px_#E2E8F0]" style="--p-delay: 0.24s;"></span>
-            </div>
+            <x-hustle-logo
+                variant="icon"
+                :animated="true"
+                sizeClass="h-20 w-20 sm:h-24 sm:w-24"
+                class="shadow-[0_14px_45px_-12px_rgba(45,212,191,0.45)]"
+            />
+            {{-- Micro Light Particles Streaking Left -> Right During Ignition --}}
+            <span class="boot-particle absolute left-0 top-1/2 h-1.5 w-1.5 rounded-full bg-[#ECFEFF] shadow-[0_0_12px_#2DD4BF]" style="--p-delay: 0.06s;"></span>
+            <span class="boot-particle absolute left-4 top-2/3 h-1 w-1 rounded-full bg-[#2DD4BF] shadow-[0_0_10px_#10B981]" style="--p-delay: 0.16s;"></span>
+            <span class="boot-particle absolute left-8 top-1/3 h-1 w-1 rounded-full bg-white shadow-[0_0_10px_#E2E8F0]" style="--p-delay: 0.24s;"></span>
         </div>
 
-        {{-- Tahap 2 - 4 (0.7s - 3.0s): Wordmark Flow + Orbit Ribbon + Sparkle Lock --}}
+        {{-- Tahap 2 - 4: Wordmark Flow + Orbit Ribbon + Sparkle Lock Directly Below Icon --}}
         <div class="relative flex flex-col items-center">
             <div
-                class="boot-wordmark-clip relative px-2 py-2"
-                :style="stage >= 2 ? 'clip-path: inset(-18% -12% -18% -8%); opacity: 1;' : 'clip-path: inset(-18% 100% -18% -8%); opacity: 0;'"
+                class="boot-wordmark-clip relative px-4 py-1.5"
+                :style="stage >= 2 ? 'clip-path: inset(-24% -16% -24% -10%); opacity: 1;' : 'clip-path: inset(-24% 100% -24% -10%); opacity: 0;'"
             >
                 <x-hustle-logo
                     variant="wordmark"
@@ -184,7 +222,7 @@
 
             <p
                 :class="stage >= 2 ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-2'"
-                class="mt-4 text-xs sm:text-sm font-medium tracking-wide text-slate-400 transition-all duration-500 delay-200"
+                class="mt-5 text-xs sm:text-sm font-medium tracking-wide text-slate-400 transition-all duration-500 delay-200"
             >
                 Personal Finance, WhatsApp &amp; Freelance Command Hub
             </p>
@@ -192,16 +230,16 @@
     </div>
 
     {{-- Bottom Telemetry Progress Readout --}}
-    <div class="pointer-events-none absolute inset-x-0 bottom-8 z-30 mx-auto w-full max-w-sm px-6 space-y-2.5">
+    <div class="pointer-events-none absolute inset-x-0 bottom-7 z-30 mx-auto w-full max-w-sm px-6 space-y-2">
         <div class="h-1 w-full overflow-hidden rounded-full bg-slate-800/80">
             <div
                 class="h-full rounded-full bg-gradient-to-r from-slate-200 via-[#2DD4BF] to-[#34D399] shadow-[0_0_12px_rgba(45,212,191,0.75)] transition-all duration-500 ease-out"
-                :style="`width: ${progress}%`"
+                :style="'width: ' + progress + '%'"
             ></div>
         </div>
-        <div class="flex items-center justify-between font-mono text-[10px] tracking-widest text-slate-400">
-            <span x-text="`${progress}% // ${stageLabel}`"></span>
-            <span>REV. 2.0</span>
+        <div class="flex items-center justify-between font-mono text-[10px] tracking-widest text-slate-300">
+            <span x-text="progress + '% // ' + stageLabel"></span>
+            <span class="text-slate-400">REV. 2.0</span>
         </div>
     </div>
 </div>

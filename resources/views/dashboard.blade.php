@@ -1,7 +1,12 @@
 @extends('layouts.app')
 
 @section('content')
-<x-hustle-boot target-label="ENTERING WORKSPACE" />
+<x-hustle-boot
+    target-label="ENTERING WORKSPACE"
+    :requires-lock="$pinEnabled"
+    :lock-endpoint="route('security.lock')"
+    :lock-screen-url="route('lock.show')"
+/>
 
 @php
     $initialReplies = $replyQueues->map(fn ($item): array => $item->toQueuePayload())->values()->all();
@@ -329,7 +334,7 @@
                         {{ $budgetSummary['is_over_budget_today'] ? 'Mode Rem' : 'Safe Mode' }}
                     </span>
 
-                    <form x-cloak x-show="pinEnabled" method="POST" action="{{ route('security.lock') }}" @submit="try { sessionStorage.removeItem('hustleos_boot_v3'); } catch (_) {}" class="inline-flex">
+                    <form x-cloak x-show="pinEnabled" method="POST" action="{{ route('security.lock') }}" @submit="try { sessionStorage.removeItem('hustleos_boot_v4'); sessionStorage.removeItem('hustleos_tab_unlocked');; } catch (_) {}" class="inline-flex">
                         @csrf
                         <button
                             type="submit"
@@ -2748,7 +2753,7 @@ Query Params:
                     <span class="inline-flex items-center gap-2.5"><i class="fa-solid fa-shield-halved w-4 text-center text-indigo-300"></i><span>Pengaturan PIN Keamanan</span></span><span class="text-indigo-400" x-text="pinEnabled ? 'Aktif' : 'Atur'"></span>
                 </button>
 
-                <form x-show="pinEnabled" method="POST" action="{{ route('security.lock') }}" @submit="try { sessionStorage.removeItem('hustleos_boot_v3'); } catch (_) {}">
+                <form x-show="pinEnabled" method="POST" action="{{ route('security.lock') }}" @submit="try { sessionStorage.removeItem('hustleos_boot_v4'); sessionStorage.removeItem('hustleos_tab_unlocked');; } catch (_) {}">
                     @csrf
                     <button type="submit" class="flex w-full items-center justify-between rounded-xl px-3 py-2.5 text-left font-semibold text-teal-300 hover:bg-teal-500/10 cursor-pointer">
                         <span class="inline-flex items-center gap-2.5"><i class="fa-solid fa-bolt w-4 text-center text-teal-300"></i><span>Putar Intro Hustle -&gt; Lock</span></span><span class="text-teal-400">Lock</span>
@@ -2794,7 +2799,7 @@ Query Params:
                     <i class="fa-solid" :class="pinEnabled ? 'fa-lock' : 'fa-lock-open'"></i>
                     <span x-text="pinEnabled ? 'Proteksi PIN Sedang Aktif' : 'Belum Menggunakan Kunci PIN'"></span>
                 </span>
-                <form x-show="pinEnabled" method="POST" action="{{ route('security.lock') }}" @submit="try { sessionStorage.removeItem('hustleos_boot_v3'); } catch (_) {}">
+                <form x-show="pinEnabled" method="POST" action="{{ route('security.lock') }}" @submit="try { sessionStorage.removeItem('hustleos_boot_v4'); sessionStorage.removeItem('hustleos_tab_unlocked');; } catch (_) {}">
                     @csrf
                     <button type="submit" class="inline-flex items-center gap-1 rounded-lg bg-slate-800 px-2.5 py-1 text-[11px] font-semibold text-slate-200 hover:bg-slate-700 cursor-pointer">
                         <i class="fa-solid fa-lock"></i>
