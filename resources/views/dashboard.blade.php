@@ -3079,6 +3079,12 @@ Query Params:
                         throw new Error(firstError || data.message || 'Gagal menyimpan PIN.');
                     }
                     this.pinEnabled = Boolean(data.pin_enabled);
+                    if (this.pinEnabled) {
+                        try {
+                            window.sessionStorage.setItem('hustleos_tab_unlocked', '1');
+                            window.sessionStorage.setItem('hustleos_boot_v4', '1');
+                        } catch (_) {}
+                    }
                     this.securityModalOpen = false;
                     this.showToast(data.message || 'PIN keamanan aktif.', 'success');
                 } catch (e) {
@@ -3106,6 +3112,11 @@ Query Params:
                         throw new Error(firstError || data.message || 'Gagal menonaktifkan PIN.');
                     }
                     this.pinEnabled = Boolean(data.pin_enabled);
+                    if (!this.pinEnabled) {
+                        try {
+                            window.sessionStorage.removeItem('hustleos_tab_unlocked');
+                        } catch (_) {}
+                    }
                     this.securityModalOpen = false;
                     this.showToast(data.message || 'PIN keamanan dinonaktifkan.', 'success');
                 } catch (e) {
