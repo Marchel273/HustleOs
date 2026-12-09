@@ -39,7 +39,7 @@
         else if ($event.key === 'Backspace') { $event.preventDefault(); backspace(); }
         else if ($event.key === 'Enter') { $event.preventDefault(); submitPin(); }
     "
-    class="relative flex min-h-screen items-center justify-center boot-dot-matrix p-4 font-sans"
+    class="hustle-app-shell relative flex min-h-screen items-center justify-center boot-dot-matrix p-4 font-sans"
 >
     <div
         data-motion-reveal

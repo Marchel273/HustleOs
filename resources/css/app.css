@@ -12,8 +12,33 @@
     display: none !important;
 }
 
+.hustle-boot-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background-color: #06090e;
+}
+
+html.hustle-boot-portal .hustle-boot-overlay {
+    background-color: transparent !important;
+}
+
+html.hustle-booting {
+    overflow: hidden !important;
+}
+
 html.hustle-booting .hustle-boot-overlay {
     display: flex !important;
+}
+
+.hustle-app-shell {
+    transition: opacity 420ms ease;
+}
+
+html.hustle-booting:not(.hustle-boot-portal) .hustle-app-shell {
+    opacity: 0 !important;
+    visibility: hidden !important;
+    pointer-events: none !important;
 }
 
 @layer base {

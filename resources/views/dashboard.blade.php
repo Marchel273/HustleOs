@@ -76,7 +76,7 @@
     @routine-sync.window="doneRoutines = $event.detail.done"
     @reply-sync.window="replyCount = $event.detail.count"
     @jobs-sync.window="newJobsCount = $event.detail.newCount"
-    class="min-h-screen flex flex-col lg:flex-row"
+    class="hustle-app-shell min-h-screen flex flex-col lg:flex-row"
 >
     {{-- Toast Notification --}}
     <div

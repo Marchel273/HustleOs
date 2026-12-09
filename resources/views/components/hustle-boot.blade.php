@@ -50,6 +50,7 @@
                 this.stage = 4;
                 this.progress = 100;
                 this.stageLabel = this.targetLabel;
+                document.documentElement.classList.add('hustle-boot-portal');
             }, 2300));
             this.timers.push(setTimeout(() => {
                 this.dismiss();
@@ -60,12 +61,13 @@
             this.timers.forEach(t => clearTimeout(t));
             this.timers = [];
             this.leaving = true;
+            document.documentElement.classList.add('hustle-boot-portal');
             try {
                 window.sessionStorage.setItem('hustleos_boot_v3', '1');
             } catch (_) {}
             setTimeout(() => {
                 this.active = false;
-                document.documentElement.classList.remove('hustle-booting');
+                document.documentElement.classList.remove('hustle-booting', 'hustle-boot-portal');
                 window.dispatchEvent(new CustomEvent('hustle:boot-complete'));
             }, 340);
         }
@@ -80,7 +82,7 @@
     {{-- Stage 4 Aurora Backdrop & Base Obsidian Surface --}}
     <div
         aria-hidden="true"
-        :class="stage >= 4 ? 'bg-[#06090E]/45 backdrop-blur-sm' : 'bg-[#06090E]'"
+        :style="stage >= 4 ? 'background-color: rgba(6, 9, 14, 0.48); backdrop-filter: blur(8px);' : 'background-color: #06090E;'"
         class="pointer-events-none absolute inset-0 transition-all duration-700"
     >
         {{-- Dua Sumber Cahaya Buram Besar (blur-[120px]) Di Balik Halftone Dot-Matrix --}}
@@ -101,7 +103,7 @@
     ></div>
 
     {{-- Top Telemetry Bar & Skip Control --}}
-    <div class="pointer-events-none relative z-20 fixed inset-x-0 top-0 flex items-center justify-between px-6 py-5 sm:px-10 text-[11px] font-mono tracking-widest text-slate-400">
+    <div class="pointer-events-none absolute inset-x-0 top-0 z-30 flex items-center justify-between px-6 py-5 sm:px-10 text-[11px] font-mono tracking-widest text-slate-400">
         <div class="flex items-center gap-2">
             <span class="h-2 w-2 rounded-full bg-[#2DD4BF] shadow-[0_0_10px_rgba(45,212,191,0.9)] animate-pulse"></span>
             <span class="text-slate-200 font-semibold" x-text="`0${stage} // ${stageLabel}`"></span>
@@ -190,7 +192,7 @@
     </div>
 
     {{-- Bottom Telemetry Progress Readout --}}
-    <div class="pointer-events-none relative z-20 fixed inset-x-0 bottom-8 mx-auto w-full max-w-sm px-6 space-y-2.5">
+    <div class="pointer-events-none absolute inset-x-0 bottom-8 z-30 mx-auto w-full max-w-sm px-6 space-y-2.5">
         <div class="h-1 w-full overflow-hidden rounded-full bg-slate-800/80">
             <div
                 class="h-full rounded-full bg-gradient-to-r from-slate-200 via-[#2DD4BF] to-[#34D399] shadow-[0_0_12px_rgba(45,212,191,0.75)] transition-all duration-500 ease-out"
