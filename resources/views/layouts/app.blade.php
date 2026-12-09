@@ -26,19 +26,18 @@
 
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="relative min-h-screen bg-[#101722] bg-webframer-grid font-sans text-slate-100 antialiased selection:bg-amber-500/25 selection:text-amber-100">
-    {{-- Scroll-reactive ambient parallax orbs --}}
+<body class="relative min-h-screen clay-canvas bg-[#161D26] font-sans text-slate-100 antialiased selection:bg-emerald-500/25 selection:text-emerald-100">
+    {{-- Scroll-reactive soft matte Claymorphism ambient aura --}}
     <div aria-hidden="true" class="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
-        <div data-parallax-speed="-0.14" class="aurora-parallax absolute -top-36 left-1/3">
-            <div class="animate-aurora-a h-[30rem] w-[30rem] rounded-full bg-amber-500/12 blur-[135px]"></div>
+        <div data-parallax-speed="-0.12" class="aurora-parallax absolute -top-36 left-1/3">
+            <div class="animate-aurora-a h-[30rem] w-[30rem] rounded-full bg-emerald-500/10 blur-[145px]"></div>
         </div>
-        <div data-parallax-speed="0.1" class="aurora-parallax absolute -bottom-32 -left-24">
-            <div class="animate-aurora-b h-[26rem] w-[26rem] rounded-full bg-sky-500/11 blur-[130px]"></div>
+        <div data-parallax-speed="0.09" class="aurora-parallax absolute -bottom-32 -left-24">
+            <div class="animate-aurora-b h-[26rem] w-[26rem] rounded-full bg-sky-500/8 blur-[135px]"></div>
         </div>
-        <div data-parallax-speed="-0.08" class="aurora-parallax absolute top-1/2 -right-28">
-            <div class="animate-aurora-a h-80 w-80 rounded-full bg-emerald-500/8 blur-[120px]"></div>
+        <div data-parallax-speed="-0.07" class="aurora-parallax absolute top-1/2 -right-28">
+            <div class="animate-aurora-a h-80 w-80 rounded-full bg-teal-500/8 blur-[125px]"></div>
         </div>
-        <div class="absolute inset-0 bg-gradient-to-b from-transparent via-[#101722]/30 to-[#0c121b]/92"></div>
     </div>
 
     {{ $slot ?? '' }}

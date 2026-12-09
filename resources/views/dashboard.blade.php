@@ -117,10 +117,10 @@
         class="fixed inset-0 z-40 bg-black/70 backdrop-blur-sm lg:hidden"
     ></div>
 
-    {{-- LEFT SIDEBAR (FATINTSANI SPACE SHELL) --}}
+    {{-- LEFT SIDEBAR (CLAYMORPHISM NAVIGATION SHELL) --}}
     <aside
         :class="mobileSidebar ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'"
-        class="fixed inset-y-0 left-0 z-50 flex w-64 flex-col justify-between border-r border-slate-800/80 bg-[#151e2b]/95 p-4 backdrop-blur-xl transition-transform duration-200"
+        class="clay-sidebar fixed inset-y-0 left-0 z-50 flex w-64 flex-col justify-between p-4 backdrop-blur-xl transition-transform duration-200"
     >
         <div class="space-y-5">
             {{-- Brand --}}
@@ -143,135 +143,124 @@
                 </button>
             </div>
 
-            {{-- Signature White Pill CTA Button --}}
+            {{-- Signature White Clay Pill CTA Button --}}
             <button
                 type="button"
                 @click="commandOpen = true; mobileSidebar = false"
-                class="btn-framer btn-sheen flex w-full items-center justify-center gap-2 rounded-full bg-white px-4 py-2.5 text-sm font-bold text-slate-950 shadow-lg shadow-black/30 hover:bg-slate-100 cursor-pointer"
+                class="clay-pill-white flex w-full items-center justify-center gap-2 rounded-2xl px-4 py-2.5 text-sm font-bold cursor-pointer"
             >
                 <i class="fa-solid fa-plus text-xs"></i>
                 <span>Aksi Cepat</span>
             </button>
 
-            {{-- Sidebar Navigation with Framer-style Shared Pill --}}
+            {{-- Sidebar Navigation with Mint Glow Clay Pills --}}
             <nav
                 aria-label="Navigasi Utama"
-                x-pill="activeSection"
-                class="relative space-y-1"
+                class="space-y-1.5"
             >
                 <a
                     href="{{ route('dashboard.index') }}"
-                    data-pill-value="portal"
                     @click.prevent="navigate('portal', '{{ route('dashboard.index') }}')"
                     :class="activeSection === 'portal'
-                        ? 'text-white'
-                        : 'text-slate-400 hover:bg-slate-800/40 hover:text-slate-200'"
-                    class="relative z-10 flex items-center justify-between rounded-xl px-3 py-2.5 text-xs font-semibold transition-colors"
+                        ? 'clay-nav-active text-white'
+                        : 'text-slate-400 border border-transparent hover:bg-white/[0.04] hover:text-slate-100'"
+                    class="flex items-center justify-between rounded-2xl px-3.5 py-2.5 text-xs font-semibold transition-all duration-200"
                 >
                     <span class="flex items-center gap-2.5">
-                        <i class="fa-solid fa-house w-4 text-center text-amber-400/90"></i>
+                        <i class="fa-solid fa-house w-4 text-center text-amber-400"></i>
                         <span>Beranda Portal</span>
                     </span>
-                    <span x-show="activeSection === 'portal'" class="h-1.5 w-1.5 rounded-full bg-amber-400"></span>
+                    <span x-show="activeSection === 'portal'" class="h-2 w-2 rounded-full bg-amber-400 shadow-[0_0_8px_rgba(251,191,36,0.85)]"></span>
                 </a>
 
                 <a
                     href="{{ route('dashboard.keuangan') }}"
-                    data-pill-value="keuangan"
                     @click.prevent="navigate('keuangan', '{{ route('dashboard.keuangan') }}')"
                     :class="activeSection === 'keuangan'
-                        ? 'text-white'
-                        : 'text-slate-400 hover:bg-slate-800/40 hover:text-slate-200'"
-                    class="relative z-10 flex items-center justify-between rounded-xl px-3 py-2.5 text-xs font-semibold transition-colors"
+                        ? 'clay-nav-active text-white'
+                        : 'text-slate-400 border border-transparent hover:bg-white/[0.04] hover:text-slate-100'"
+                    class="flex items-center justify-between rounded-2xl px-3.5 py-2.5 text-xs font-semibold transition-all duration-200"
                 >
                     <span class="flex items-center gap-2.5">
-                        <i class="fa-solid fa-wallet w-4 text-center text-emerald-400/90"></i>
+                        <i class="fa-solid fa-wallet w-4 text-center text-emerald-400"></i>
                         <span>Dashboard Keuangan</span>
                     </span>
                     <span class="flex items-center gap-1.5">
-                        <span class="rounded-full px-2 py-0.5 text-[10px] font-bold {{ $budgetSummary['is_over_budget_today'] ? 'bg-rose-500/20 text-rose-300' : 'bg-emerald-500/15 text-emerald-300' }}">
+                        <span class="clay-pill rounded-full px-2 py-0.5 text-[10px] font-bold {{ $budgetSummary['is_over_budget_today'] ? 'text-rose-300' : 'text-emerald-300' }}">
                             {{ $budgetSummary['is_over_budget_today'] ? 'Rem' : 'Safe' }}
                         </span>
-                        <span x-show="activeSection === 'keuangan'" class="h-1.5 w-1.5 rounded-full bg-amber-400"></span>
+                        <span x-show="activeSection === 'keuangan'" class="h-2 w-2 rounded-full bg-amber-400 shadow-[0_0_8px_rgba(251,191,36,0.85)]"></span>
                     </span>
                 </a>
 
                 <a
                     href="{{ route('dashboard.whatsapp') }}"
-                    data-pill-value="whatsapp"
                     @click.prevent="navigate('whatsapp', '{{ route('dashboard.whatsapp') }}')"
                     :class="activeSection === 'whatsapp'
-                        ? 'text-white'
-                        : 'text-slate-400 hover:bg-slate-800/40 hover:text-slate-200'"
-                    class="relative z-10 flex items-center justify-between rounded-xl px-3 py-2.5 text-xs font-semibold transition-colors"
+                        ? 'clay-nav-active text-white'
+                        : 'text-slate-400 border border-transparent hover:bg-white/[0.04] hover:text-slate-100'"
+                    class="flex items-center justify-between rounded-2xl px-3.5 py-2.5 text-xs font-semibold transition-all duration-200"
                 >
                     <span class="flex items-center gap-2.5">
                         <i class="fa-brands fa-whatsapp w-4 text-center text-sm text-emerald-400"></i>
                         <span>Dashboard WhatsApp</span>
                     </span>
                     <span class="flex items-center gap-1.5">
-                        <span x-show="replyCount > 0" class="rounded-full bg-amber-400/15 px-2 py-0.5 text-[10px] font-bold text-amber-300" x-text="replyCount"></span>
-                        <span x-show="activeSection === 'whatsapp'" class="h-1.5 w-1.5 rounded-full bg-amber-400"></span>
+                        <span x-show="replyCount > 0" class="clay-pill rounded-full px-2 py-0.5 text-[10px] font-bold text-amber-300" x-text="replyCount"></span>
+                        <span x-show="activeSection === 'whatsapp'" class="h-2 w-2 rounded-full bg-amber-400 shadow-[0_0_8px_rgba(251,191,36,0.85)]"></span>
                     </span>
                 </a>
 
                 <a
                     href="{{ route('dashboard.freelance') }}"
-                    data-pill-value="freelance"
                     @click.prevent="navigate('freelance', '{{ route('dashboard.freelance') }}')"
                     :class="activeSection === 'freelance'
-                        ? 'text-white'
-                        : 'text-slate-400 hover:bg-slate-800/40 hover:text-slate-200'"
-                    class="relative z-10 flex items-center justify-between rounded-xl px-3 py-2.5 text-xs font-semibold transition-colors"
+                        ? 'clay-nav-active text-white'
+                        : 'text-slate-400 border border-transparent hover:bg-white/[0.04] hover:text-slate-100'"
+                    class="flex items-center justify-between rounded-2xl px-3.5 py-2.5 text-xs font-semibold transition-all duration-200"
                 >
                     <span class="flex items-center gap-2.5">
-                        <i class="fa-solid fa-briefcase w-4 text-center text-sky-400/90"></i>
+                        <i class="fa-solid fa-briefcase w-4 text-center text-sky-400"></i>
                         <span>Dashboard Freelance</span>
                     </span>
                     <span class="flex items-center gap-1.5">
-                        <span x-show="newJobsCount > 0" class="rounded-full bg-sky-500/20 px-2 py-0.5 text-[10px] font-bold text-sky-300" x-text="newJobsCount"></span>
-                        <span x-show="activeSection === 'freelance'" class="h-1.5 w-1.5 rounded-full bg-amber-400"></span>
+                        <span x-show="newJobsCount > 0" class="clay-pill rounded-full px-2 py-0.5 text-[10px] font-bold text-amber-300" x-text="newJobsCount"></span>
+                        <span x-show="activeSection === 'freelance'" class="h-2 w-2 rounded-full bg-amber-400 shadow-[0_0_8px_rgba(251,191,36,0.85)]"></span>
                     </span>
                 </a>
-
-                <div
-                    data-layout-pill
-                    aria-hidden="true"
-                    class="pointer-events-none absolute left-0 top-0 z-0 rounded-xl border border-slate-700/70 bg-slate-800/95 shadow-lg shadow-black/25 opacity-0"
-                ></div>
             </nav>
 
             {{-- Quick Trigger to Activity Gabut --}}
-            <div class="border-t border-slate-800/80 pt-4">
+            <div class="border-t border-white/[0.06] pt-4">
                 <button
                     type="button"
                     @click="openGabutFromAnywhere()"
-                    class="btn-framer flex w-full items-center justify-between rounded-xl border border-amber-400/25 bg-amber-400/10 px-3 py-2.5 text-xs font-semibold text-amber-200 hover:bg-amber-400/15 cursor-pointer"
+                    class="clay-pill flex w-full items-center justify-between rounded-2xl px-3.5 py-2.5 text-xs font-semibold text-slate-200 hover:text-white cursor-pointer"
                 >
                     <span class="flex items-center gap-2">
                         <i class="fa-solid fa-dice text-amber-300"></i>
                         <span>Lagi Gabut? Putar</span>
                     </span>
-                    <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-amber-300"></i>
+                    <i class="fa-solid fa-arrow-up-right-from-square text-[10px] text-slate-400"></i>
                 </button>
             </div>
         </div>
 
-        {{-- Bottom Sidebar Meter (Inspired by Fatintsani Space Storage Meter) --}}
-        <div class="rounded-2xl border border-slate-800 bg-[#101722]/90 p-3.5 space-y-2.5">
+        {{-- Bottom Sidebar Meter (Recessed Clay Inset) --}}
+        <div class="clay-inset rounded-2xl p-3.5 space-y-2.5">
             <div class="flex items-center justify-between text-xs">
-                <span class="font-semibold text-slate-300">Rutinitas Harian</span>
+                <span class="font-semibold text-slate-200">Rutinitas Harian</span>
                 <span class="font-mono text-[11px] font-bold text-amber-400" x-text="`${routinePercent}%`"></span>
             </div>
-            <div class="h-1.5 w-full overflow-hidden rounded-full bg-slate-800">
+            <div class="h-2 w-full overflow-hidden rounded-full bg-[#0c1017] p-0.5">
                 <div
-                    class="h-full rounded-full bg-gradient-to-r from-amber-400 to-emerald-400 transition-all duration-500"
+                    class="h-full rounded-full bg-gradient-to-r from-[#34D399] to-teal-300 shadow-[0_0_8px_rgba(52,211,153,0.45)] transition-all duration-500"
                     :style="`width: ${routinePercent}%`"
                 ></div>
             </div>
             <div class="flex items-center justify-between text-[11px] text-slate-400">
                 <span x-text="`${doneRoutines} dari ${totalRoutines} selesai`"></span>
-                <span class="font-semibold {{ $budgetSummary['is_over_budget_today'] ? 'text-rose-400' : 'text-emerald-400' }}">
+                <span class="font-semibold {{ $budgetSummary['is_over_budget_today'] ? 'text-rose-400' : 'text-[#34D399]' }}">
                     Rp {{ number_format($budgetSummary['jatah_hari_ini'], 0, ',', '.') }}/hr
                 </span>
             </div>
@@ -281,17 +270,17 @@
     {{-- MAIN WORKSPACE COLUMN --}}
     <div class="flex-1 lg:pl-64 flex flex-col min-w-0 pb-20 lg:pb-10">
 
-        {{-- WORKSPACE TOP HEADER BAR WITH SCROLL TELEMETRY --}}
-        <header id="workspace-header" class="workspace-header sticky top-0 z-30 border-b border-slate-800/80 bg-[#131c28]/85 px-4 py-3 backdrop-blur-xl sm:px-6">
-            <div aria-hidden="true" class="pointer-events-none absolute inset-x-0 bottom-0 h-[2px] overflow-hidden bg-slate-800/35">
-                <div class="scroll-progress-bar h-full w-full bg-gradient-to-r from-amber-400 via-emerald-400 to-sky-400"></div>
+        {{-- WORKSPACE TOP HEADER BAR WITH CLAY SEARCH & CAPSULES --}}
+        <header id="workspace-header" class="workspace-header sticky top-0 z-30 border-b border-white/[0.06] bg-[#161D26]/90 px-4 py-3 backdrop-blur-xl sm:px-6">
+            <div aria-hidden="true" class="pointer-events-none absolute inset-x-0 bottom-0 h-[2px] overflow-hidden bg-white/[0.04]">
+                <div class="scroll-progress-bar h-full w-full bg-gradient-to-r from-emerald-400 via-teal-300 to-amber-400"></div>
             </div>
             <div class="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3">
                 <div class="flex items-center gap-3">
                     <button
                         type="button"
                         @click="mobileSidebar = true"
-                        class="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-slate-700/70 bg-slate-800/70 text-slate-200 lg:hidden cursor-pointer"
+                        class="clay-pill inline-flex h-9 w-9 items-center justify-center rounded-xl text-slate-200 lg:hidden cursor-pointer"
                         aria-label="Buka Menu"
                     >
                         <i class="fa-solid fa-bars text-sm"></i>
@@ -304,42 +293,42 @@
                     </div>
                 </div>
 
-                {{-- Center Search / Ctrl+K Pill --}}
+                {{-- Center Search / Ctrl+K Recessed Clay Pill --}}
                 <button
                     type="button"
                     @click="commandOpen = true"
-                    class="hidden md:flex w-72 lg:w-80 items-center justify-between rounded-full border border-slate-700/70 bg-[#101722]/90 px-4 py-2 text-xs text-slate-400 hover:border-slate-500/80 hover:text-slate-200 transition cursor-pointer"
+                    class="clay-inset hidden md:flex w-72 lg:w-80 items-center justify-between rounded-full px-4 py-2 text-xs text-slate-400 hover:text-slate-200 transition cursor-pointer"
                 >
                     <span class="flex items-center gap-2">
                         <i class="fa-solid fa-magnifying-glass text-xs text-slate-400"></i>
                         <span>Telusuri modul, chat, atau aksi...</span>
                     </span>
-                    <kbd class="rounded-md border border-slate-700 bg-slate-800 px-1.5 py-0.5 font-mono text-[10px] text-slate-300">Ctrl K</kbd>
+                    <kbd class="clay-pill rounded-lg px-2 py-0.5 font-mono text-[10px] text-slate-300">Ctrl K</kbd>
                 </button>
 
-                {{-- Right Action & Status Pills --}}
+                {{-- Right Raised Clay Action & Status Pills --}}
                 <div class="flex items-center gap-2">
                     <button
                         x-cloak
                         x-show="canInstallPwa"
                         @click="installPwa()"
                         type="button"
-                        class="btn-framer rounded-full border border-amber-400/35 bg-amber-400/15 px-3 py-1.5 text-xs font-semibold text-amber-300 hover:bg-amber-400/25 cursor-pointer"
+                        class="clay-pill rounded-full px-3.5 py-1.5 text-xs font-semibold text-amber-300 cursor-pointer"
                     >
                         Install PWA
                     </button>
 
-                    <span class="hidden sm:inline-flex items-center gap-1.5 rounded-full border bg-[#101722]/85 px-3 py-1.5 text-xs font-semibold {{ $budgetSummary['is_over_budget_today'] ? 'border-rose-500/35 text-rose-300' : 'border-emerald-500/35 text-emerald-300' }}">
-                        <span class="h-2 w-2 rounded-full {{ $budgetSummary['is_over_budget_today'] ? 'bg-rose-400 animate-pulse' : 'bg-emerald-400' }}"></span>
+                    <span class="clay-pill hidden sm:inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold {{ $budgetSummary['is_over_budget_today'] ? 'border-rose-500/35 text-rose-300' : 'border-emerald-500/30 text-emerald-300' }}">
+                        <span class="h-2 w-2 rounded-full {{ $budgetSummary['is_over_budget_today'] ? 'bg-rose-400 animate-pulse' : 'bg-[#34D399] shadow-[0_0_8px_rgba(52,211,153,0.75)]' }}"></span>
                         {{ $budgetSummary['is_over_budget_today'] ? 'Mode Rem' : 'Safe Mode' }}
                     </span>
 
-                    <form x-cloak x-show="pinEnabled" method="POST" action="{{ route('security.lock') }}" @submit="try { sessionStorage.removeItem('hustleos_boot_v4'); sessionStorage.removeItem('hustleos_tab_unlocked');; } catch (_) {}" class="inline-flex">
+                    <form x-cloak x-show="pinEnabled" method="POST" action="{{ route('security.lock') }}" @submit="try { sessionStorage.removeItem('hustleos_boot_v4'); sessionStorage.removeItem('hustleos_tab_unlocked'); } catch (_) {}" class="inline-flex">
                         @csrf
                         <button
                             type="submit"
                             title="Kunci layar sekarang"
-                            class="btn-framer inline-flex items-center gap-1.5 rounded-full border border-amber-400/35 bg-amber-400/10 px-3 py-1.5 text-xs font-semibold text-amber-300 hover:bg-amber-400 hover:text-slate-950 cursor-pointer"
+                            class="clay-pill inline-flex items-center gap-1.5 rounded-full border-amber-400/30 px-3.5 py-1.5 text-xs font-semibold text-amber-300 hover:text-amber-200 cursor-pointer"
                         >
                             <i class="fa-solid fa-lock text-[11px]"></i>
                             <span class="hidden sm:inline">Kunci</span>
@@ -350,15 +339,15 @@
                         type="button"
                         @click="securityModalOpen = true"
                         :title="pinEnabled ? 'Kelola PIN Keamanan' : 'Pasang PIN Keamanan'"
-                        :class="pinEnabled ? 'border-emerald-500/35 bg-emerald-500/10 text-emerald-300' : 'border-slate-700/70 bg-[#101722]/85 text-slate-300 hover:text-white'"
-                        class="btn-framer inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold cursor-pointer"
+                        :class="pinEnabled ? 'border-emerald-500/35 text-emerald-300' : 'text-slate-300 hover:text-white'"
+                        class="clay-pill inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold cursor-pointer"
                     >
                         <i class="fa-solid fa-shield-halved text-[11px]"></i>
                         <span x-show="!pinEnabled" class="hidden sm:inline">PIN</span>
                     </button>
 
-                    <div class="flex items-center gap-2 rounded-full border border-slate-700/70 bg-[#101722]/85 px-2.5 py-1">
-                        <span class="flex h-6 w-6 items-center justify-center rounded-full bg-slate-700 text-[10px] font-bold text-white">HS</span>
+                    <div class="clay-pill flex items-center gap-2 rounded-full px-2.5 py-1">
+                        <span class="flex h-6 w-6 items-center justify-center rounded-full bg-slate-700/80 text-[10px] font-bold text-white shadow-inner">HS</span>
                         <div class="hidden sm:block leading-tight pr-1">
                             <span class="block text-[11px] font-semibold text-white">HustleOS</span>
                             <span class="block font-mono text-[10px] text-slate-400" x-text="clockWib"></span>
@@ -457,32 +446,48 @@
             <div x-show="!sectionSwitching" class="space-y-5">
 
             {{-- ================================================================ --}}
-            {{-- PERSISTENT ACTIVITY GABUT & ROUTINE BAR (SHARED ACROSS ALL 3 DASHBOARDS!) --}}
+            {{-- PERSISTENT FOREST-EMERALD 3D HERO BANNER (SHARED ACROSS 3 DASHBOARDS) --}}
             {{-- ================================================================ --}}
             <section
                 id="activity-gabut-bar"
                 x-show="activeSection !== 'portal'"
                 @mousemove="spotlight($event)"
                 style="--stagger: 40ms;"
-                class="framer-card framer-enter rounded-2xl border border-slate-700/50 bg-[#182230]/90 p-4 backdrop-blur-xl shadow-lg shadow-black/20"
+                class="clay-hero framer-enter relative rounded-3xl p-4 sm:p-5"
             >
-                <div class="grid grid-cols-1 gap-4 xl:grid-cols-12 items-center">
-                    {{-- Routine Anchors Strip --}}
+                <div class="grid grid-cols-1 gap-4 lg:grid-cols-12 items-center">
+                    {{-- Left: 3D Clay Developer Character Illustration --}}
+                    <div class="hidden sm:flex lg:col-span-3 items-end justify-center relative min-h-[148px]">
+                        <img
+                            src="/images/hero-developer-clay.png"
+                            alt="HustleOS 3D Developer"
+                            class="h-40 xl:h-44 w-auto object-contain drop-shadow-[0_14px_24px_rgba(6,10,15,0.62)] select-none pointer-events-none"
+                        >
+                    </div>
+
+                    {{-- Center: Routine Anchors Strip --}}
                     <div
                         x-data="routineBoard({{ $doneRoutinesCount }}, {{ $totalRoutinesCount }})"
-                        class="xl:col-span-6 space-y-2.5"
+                        class="lg:col-span-4 space-y-2.5"
                     >
                         <div class="flex items-center justify-between gap-2">
                             <div class="flex items-center gap-2">
-                                <span class="text-xs font-bold uppercase tracking-wider text-amber-400">Anchor Rutinitas</span>
-                                <span class="rounded-full bg-slate-800 px-2 py-0.5 text-[11px] font-semibold text-slate-200">
+                                <span class="text-xs font-bold uppercase tracking-wider text-emerald-100">Anchor Rutinitas</span>
+                                <span class="clay-pill rounded-full px-2.5 py-0.5 text-[11px] font-semibold text-emerald-200">
                                     <span x-text="doneCount"></span>/<span x-text="totalCount"></span> beres
                                 </span>
                             </div>
-                            <span class="font-mono text-[11px] font-semibold text-emerald-400" x-text="`${progressPercent}%`"></span>
+                            <span class="font-mono text-xs font-bold text-[#34D399]" x-text="`${progressPercent}%`"></span>
                         </div>
 
-                        <div class="grid grid-cols-1 gap-2 sm:grid-cols-3">
+                        <div class="h-2 w-full overflow-hidden rounded-full bg-[#0e2220] p-0.5 shadow-inner">
+                            <div
+                                class="h-full rounded-full bg-gradient-to-r from-[#34D399] to-teal-300 shadow-[0_0_10px_rgba(52,211,153,0.55)] transition-all duration-500"
+                                :style="`width: ${progressPercent}%`"
+                            ></div>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-2 pt-0.5">
                             @foreach ($routines as $routine)
                                 @php $isDone = $routine->isCompletedToday(); @endphp
                                 <button
@@ -512,59 +517,68 @@
                                         .finally(() => busy = false);
                                     "
                                     :class="completed
-                                        ? 'border-emerald-500/45 bg-emerald-500/15 text-emerald-100'
-                                        : 'border-slate-700/70 bg-[#101722]/75 text-slate-200 hover:border-slate-500'"
-                                    class="btn-framer flex items-center justify-between rounded-xl border px-3 py-2 text-left cursor-pointer"
+                                        ? 'border-[#34D399]/60 bg-[#1e4a44] text-emerald-50 shadow-[4px_4px_10px_rgba(6,12,11,0.55),inset_1px_1px_1px_rgba(52,211,153,0.22)]'
+                                        : 'border-white/10 bg-[#132927]/85 text-slate-200 hover:border-white/25 shadow-[4px_4px_10px_rgba(6,12,11,0.45),inset_1px_1px_1px_rgba(255,255,255,0.06)]'"
+                                    class="flex items-center gap-2 rounded-2xl border px-3 py-2 text-left transition-all duration-200 active:scale-[0.97] cursor-pointer"
                                 >
+                                    <span
+                                        :class="completed ? 'bg-[#34D399] text-[#052e23] shadow-[0_0_8px_rgba(52,211,153,0.65)]' : 'bg-[#0e201e] text-slate-400'"
+                                        class="flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[10px] font-bold transition"
+                                    >
+                                        <i x-show="completed" class="fa-solid fa-check"></i>
+                                        <i x-show="!completed" class="fa-regular fa-circle text-[9px]"></i>
+                                    </span>
                                     <div class="min-w-0">
                                         <span class="block truncate text-xs font-bold">{{ $routine->title }}</span>
-                                        <span class="text-[10px]" :class="completed ? 'text-emerald-300/80' : 'text-slate-400'">
+                                        <span class="block text-[10px]" :class="completed ? 'text-emerald-200/80' : 'text-slate-400'">
                                             {{ \Illuminate\Support\Carbon::parse($routine->target_time)->format('H:i') }}
                                         </span>
                                     </div>
-                                    <span
-                                        :class="completed ? 'bg-emerald-500 text-slate-950' : 'bg-slate-800 text-slate-400'"
-                                        class="flex h-6 w-6 shrink-0 items-center justify-center rounded-lg text-[11px] font-bold transition"
-                                    >
-                                        <i x-show="completed" class="fa-solid fa-check"></i>
-                                        <i x-show="!completed" class="fa-regular fa-circle text-[10px]"></i>
-                                    </span>
                                 </button>
                             @endforeach
                         </div>
                     </div>
 
-                    {{-- Activity Gabut Roulette (Persistent Across Keuangan, WhatsApp & Freelance!) --}}
+                    {{-- Right: Activity Gabut Recessed Clay Panel + 3D Potted Succulent --}}
                     <div
                         x-data="activityRoulette({{ $newJobsCount }}, @js($activityCandidates))"
                         @trigger-gabut.window="spin()"
-                        class="xl:col-span-6 rounded-xl border border-slate-700/60 bg-[#111924]/90 p-3.5"
+                        class="clay-inset lg:col-span-5 relative rounded-2xl p-4"
                     >
                         <div class="flex flex-wrap items-center justify-between gap-2">
-                            <div class="min-w-0">
+                            <div class="min-w-0 flex-1">
                                 <div class="flex items-center gap-2">
-                                    <span class="text-xs font-bold uppercase tracking-wider text-amber-400">Activity Gabut</span>
-                                    <span class="rounded-full bg-slate-800 px-2 py-0.5 text-[10px] text-slate-300">{{ $activitiesCount }} opsi</span>
+                                    <span class="text-xs font-bold uppercase tracking-wider text-amber-300">Activity Gabut</span>
+                                    <span class="clay-pill rounded-full px-2 py-0.5 text-[10px] font-semibold text-slate-300">{{ $activitiesCount }} opsi</span>
                                 </div>
-                                <p x-show="!spinning && !result" class="mt-0.5 text-xs text-slate-400">
+                                <p x-show="!spinning && !result" class="mt-1 text-xs text-slate-300/90">
                                     Lagi gabut? Putar misi fokus 15–25 menit &amp; dapat bonus waktu main game.
                                 </p>
-                                <p x-cloak x-show="spinning" class="mt-0.5 text-xs font-bold text-amber-300 animate-pulse" x-text="`Mengacak: ${rollingTitle}`"></p>
+                                <p x-cloak x-show="spinning" class="mt-1 text-xs font-bold text-amber-300 animate-pulse" x-text="`Mengacak: ${rollingTitle}`"></p>
                             </div>
 
-                            <button
-                                type="button"
-                                @click="spin()"
-                                :disabled="spinning"
-                                class="btn-framer btn-sheen inline-flex items-center gap-1.5 rounded-full bg-white px-4 py-2 text-xs font-bold text-slate-950 shadow-md hover:bg-slate-100 disabled:opacity-60 cursor-pointer shrink-0"
-                            >
-                                <i class="fa-solid fa-arrows-rotate text-xs" :class="spinning ? 'fa-spin' : ''"></i>
-                                <span x-text="spinning ? 'Memutar...' : 'Putar Gabut'"></span>
-                            </button>
+                            <div class="flex items-center gap-2 shrink-0">
+                                <div class="hidden sm:flex items-end justify-center relative" title="Focus Companion">
+                                    <img
+                                        src="/images/hero-succulent-clay.png"
+                                        alt="3D Potted Succulent"
+                                        class="h-11 w-11 object-contain drop-shadow-[0_6px_10px_rgba(6,10,15,0.65)] select-none pointer-events-none"
+                                    >
+                                </div>
+                                <button
+                                    type="button"
+                                    @click="spin()"
+                                    :disabled="spinning"
+                                    class="clay-pill-white inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-bold disabled:opacity-60 cursor-pointer shrink-0"
+                                >
+                                    <i class="fa-solid fa-arrows-rotate text-xs" :class="spinning ? 'fa-spin' : ''"></i>
+                                    <span x-text="spinning ? 'Memutar...' : 'Putar Gabut'"></span>
+                                </button>
+                            </div>
                         </div>
 
                         @if ($newJobsCount > 0)
-                            <div x-show="!spinning && !result" class="mt-2 flex items-center justify-between gap-2 rounded-lg border border-amber-400/25 bg-amber-400/10 px-2.5 py-1.5 text-[11px] text-amber-200">
+                            <div x-show="!spinning && !result" class="clay-subcard mt-2.5 flex items-center justify-between gap-2 rounded-xl border-amber-400/30 px-3 py-2 text-[11px] text-amber-200">
                                 <span><strong>Ada {{ $newJobsCount }} proyek baru!</strong> Apply minimal 1 proyek dulu (15 menit)</span>
                                 <a href="{{ route('dashboard.freelance') }}" @click.prevent="navigate('freelance', '{{ route('dashboard.freelance') }}')" class="inline-flex items-center gap-1 font-bold text-amber-300 hover:underline shrink-0">Buka <i class="fa-solid fa-arrow-right text-[10px]"></i></a>
                             </div>
@@ -575,7 +589,7 @@
                             x-cloak
                             x-show="spinning"
                             aria-label="Mengacak kegiatan"
-                            class="skeleton-card mt-2.5 rounded-xl border border-amber-400/25 bg-[#162130]/90 p-3 space-y-2.5"
+                            class="skeleton-card clay-subcard mt-2.5 rounded-xl p-3 space-y-2.5"
                         >
                             <div class="flex items-center justify-between gap-2">
                                 <div class="flex items-center gap-2 flex-1 min-w-0">
@@ -597,14 +611,14 @@
                         <div
                             x-cloak
                             x-show="!spinning && result"
-                            class="animate-slot-pop mt-2.5 rounded-xl border border-amber-400/30 bg-[#162130] p-3 space-y-2"
+                            class="clay-subcard animate-slot-pop mt-2.5 rounded-xl p-3 space-y-2"
                         >
                             <div class="flex flex-wrap items-center justify-between gap-2">
                                 <div class="flex items-center gap-2 min-w-0">
-                                    <span class="rounded-full bg-amber-400/15 px-2 py-0.5 text-[10px] font-bold text-amber-300" x-text="result?.category_label"></span>
+                                    <span class="clay-pill rounded-full px-2.5 py-0.5 text-[10px] font-bold text-amber-300" x-text="result?.category_label"></span>
                                     <span class="truncate text-sm font-bold text-white" x-text="result?.title"></span>
                                 </div>
-                                <span class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-emerald-400 shrink-0">
+                                <span class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-[#34D399] shrink-0">
                                     <i class="fa-solid fa-gift"></i>
                                     <span x-text="`+${result?.reward_mins || 0}m game`"></span>
                                 </span>
@@ -615,13 +629,13 @@
                             <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
                                 <div class="flex items-center gap-2.5 flex-1 min-w-[140px]">
                                     <span class="font-mono text-xs font-bold text-white" x-text="formattedTimer"></span>
-                                    <div class="h-1.5 flex-1 overflow-hidden rounded-full bg-slate-800">
-                                        <div class="h-full rounded-full bg-gradient-to-r from-amber-400 to-emerald-400 transition-all duration-500" :style="`width: ${timerProgress}%`"></div>
+                                    <div class="h-1.5 flex-1 overflow-hidden rounded-full bg-[#0b1117]">
+                                        <div class="h-full rounded-full bg-gradient-to-r from-[#34D399] to-teal-300 transition-all duration-500" :style="`width: ${timerProgress}%`"></div>
                                     </div>
                                 </div>
                                 <div class="flex items-center gap-1.5">
-                                    <button type="button" @click="toggleTimer()" class="btn-framer rounded-full bg-emerald-500 px-3 py-1 text-[11px] font-bold text-slate-950 hover:bg-emerald-400 cursor-pointer" x-text="timerRunning ? 'Jeda' : 'Mulai'"></button>
-                                    <button type="button" @click="resetTimer()" class="btn-framer rounded-full border border-slate-700 bg-slate-800 px-2.5 py-1 text-[11px] text-slate-300 hover:bg-slate-700 cursor-pointer">Reset</button>
+                                    <button type="button" @click="toggleTimer()" class="clay-pill-mint rounded-full px-3.5 py-1 text-[11px] font-bold cursor-pointer" x-text="timerRunning ? 'Jeda' : 'Mulai'"></button>
+                                    <button type="button" @click="resetTimer()" class="clay-pill rounded-full px-3 py-1 text-[11px] font-semibold text-slate-300 hover:text-white cursor-pointer">Reset</button>
                                 </div>
                             </div>
                         </div>
@@ -648,20 +662,20 @@
                 x-transition:enter-end="opacity-100 translate-y-0"
                 class="space-y-8"
             >
-                {{-- Hero Card (Spatial Glass + Magnetic Tilt + Kinetic Headline) --}}
+                {{-- Hero Card (Deep Forest-Emerald 3D Claymorphism) --}}
                 <div
                     data-motion-reveal
                     data-delay="0"
                     data-framer-tilt
                     data-tilt-max="1.4"
-                    class="framer-card relative overflow-hidden rounded-3xl border border-slate-700/50 bg-gradient-to-b from-[#172231] via-[#151e2b] to-[#111824] px-6 py-10 sm:px-10 sm:py-14 text-center shadow-2xl"
+                    class="clay-hero framer-card relative overflow-hidden rounded-3xl px-6 py-10 sm:px-10 sm:py-12 text-center"
                 >
-                    <div aria-hidden="true" class="pointer-events-none absolute -top-24 left-1/2 h-64 w-[38rem] -translate-x-1/2 rounded-full bg-amber-400/16 blur-[95px]"></div>
+                    <div aria-hidden="true" class="pointer-events-none absolute -top-24 left-1/2 h-64 w-[38rem] -translate-x-1/2 rounded-full bg-emerald-400/14 blur-[95px]"></div>
 
-                    <span class="relative inline-flex items-center gap-2 rounded-full border border-slate-700/80 bg-[#101722]/90 px-3.5 py-1 text-xs font-medium text-slate-300 shadow-inner">
+                    <span class="clay-pill relative inline-flex items-center gap-2 rounded-full px-3.5 py-1 text-xs font-medium text-emerald-200">
                         <span class="relative flex h-2 w-2">
-                            <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-amber-400 opacity-75"></span>
-                            <span class="relative inline-flex h-2 w-2 rounded-full bg-amber-400"></span>
+                            <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75"></span>
+                            <span class="relative inline-flex h-2 w-2 rounded-full bg-[#34D399]"></span>
                         </span>
                         Ekosistem Produktivitas Pribadi • HustleOS
                     </span>
@@ -669,7 +683,7 @@
                     <h2 class="relative mx-auto mt-5 max-w-3xl text-3xl sm:text-5xl font-extrabold tracking-tight text-white leading-[1.12]">
                         <span class="text-gradient-amber">Satu portal rapi</span> untuk keuangan, WhatsApp, &amp; proyek freelance.
                     </h2>
-                    <p class="relative mx-auto mt-4 max-w-xl text-sm sm:text-base text-slate-400 leading-relaxed">
+                    <p class="relative mx-auto mt-4 max-w-xl text-sm sm:text-base text-slate-300/90 leading-relaxed">
                         Kendalikan jatah belanja harian, balas chat klien langsung dari web, pantau proyek masuk otomatis, dan lawan mager lewat Activity Gabut di setiap dashboard.
                     </p>
 
@@ -677,7 +691,7 @@
                         <button
                             type="button"
                             @click="navigate('keuangan', '{{ route('dashboard.keuangan') }}')"
-                            class="btn-framer btn-sheen inline-flex items-center gap-2 rounded-full bg-white px-6 py-2.5 text-sm font-bold text-slate-950 shadow-lg hover:bg-slate-100 cursor-pointer"
+                            class="clay-pill-white inline-flex items-center gap-2 rounded-full px-6 py-2.5 text-sm font-bold cursor-pointer"
                         >
                             <span>Buka Keuangan</span>
                             <i class="fa-solid fa-arrow-right text-xs"></i>
@@ -685,7 +699,7 @@
                         <button
                             type="button"
                             @click="openGabutFromAnywhere()"
-                            class="btn-framer inline-flex items-center gap-2 rounded-full border border-slate-700 bg-slate-800/80 px-6 py-2.5 text-sm font-semibold text-slate-200 hover:bg-slate-700/80 cursor-pointer"
+                            class="clay-pill inline-flex items-center gap-2 rounded-full px-6 py-2.5 text-sm font-semibold text-slate-100 cursor-pointer"
                         >
                             <i class="fa-solid fa-dice text-amber-300"></i>
                             <span>Putar Activity Gabut</span>
@@ -693,15 +707,15 @@
                         <button
                             type="button"
                             @click="window.HustleMotion?.scrollTo('#hustle-timeline', { offset: -88, duration: 820 })"
-                            class="btn-framer inline-flex items-center gap-2 rounded-full border border-amber-400/30 bg-amber-400/10 px-5 py-2.5 text-sm font-semibold text-amber-200 hover:bg-amber-400/20 cursor-pointer"
+                            class="clay-pill inline-flex items-center gap-2 rounded-full border-emerald-400/30 px-5 py-2.5 text-sm font-semibold text-emerald-200 cursor-pointer"
                         >
                             <span>Jelajahi Timeline</span>
                             <i class="fa-solid fa-arrow-down text-xs animate-bounce"></i>
                         </button>
                     </div>
 
-                    {{-- Centered 3-Stat Strip with Animated Spring Counters --}}
-                    <div class="relative mx-auto mt-9 grid max-w-2xl grid-cols-3 divide-x divide-slate-700/60 border-t border-slate-700/50 pt-6">
+                    {{-- Centered 3-Stat Strip Inside Recessed Clay Tray --}}
+                    <div class="clay-inset relative mx-auto mt-9 grid max-w-2xl grid-cols-3 divide-x divide-white/10 rounded-2xl py-4">
                         <div class="px-2">
                             <span
                                 data-count-to="{{ $budgetSummary['jatah_hari_ini'] }}"
@@ -730,14 +744,14 @@
                         data-motion-reveal
                         data-delay="40"
                         data-framer-tilt
-                        class="framer-card flex flex-col justify-between rounded-2xl border border-slate-700/50 bg-[#172130]/90 p-5 shadow-xl"
+                        class="clay-card framer-card flex flex-col justify-between rounded-3xl p-5"
                     >
                         <div>
                             <div class="flex items-center justify-between gap-2">
-                                <div class="flex h-10 w-10 items-center justify-center rounded-xl border border-amber-400/30 bg-amber-400/15 text-base text-amber-300">
+                                <div class="clay-icon-badge flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-br from-amber-300 to-amber-500 text-base text-slate-950">
                                     <i class="fa-solid fa-wallet"></i>
                                 </div>
-                                <span class="rounded-full px-2.5 py-0.5 text-[11px] font-bold {{ $budgetSummary['is_over_budget_today'] ? 'bg-rose-500/20 text-rose-300' : 'bg-emerald-500/15 text-emerald-300' }}">
+                                <span class="clay-pill rounded-full px-2.5 py-0.5 text-[11px] font-bold {{ $budgetSummary['is_over_budget_today'] ? 'text-rose-300' : 'text-[#34D399]' }}">
                                     {{ $budgetSummary['is_over_budget_today'] ? 'Melebihi Batas' : 'Aman Hari Ini' }}
                                 </span>
                             </div>
@@ -747,12 +761,12 @@
                             </p>
                         </div>
 
-                        <div class="mt-5 pt-3 border-t border-slate-800/80 flex items-center justify-between">
+                        <div class="mt-5 pt-3 border-t border-white/[0.06] flex items-center justify-between">
                             <span class="text-xs font-mono text-slate-400">Sisa {{ $budgetSummary['sisa_hari'] }} hari</span>
                             <a
                                 href="{{ route('dashboard.keuangan') }}"
                                 @click.prevent="navigate('keuangan', '{{ route('dashboard.keuangan') }}')"
-                                class="btn-framer inline-flex items-center gap-1.5 rounded-full border border-slate-600/80 bg-slate-800/80 px-4 py-1.5 text-xs font-semibold text-white hover:bg-white hover:text-slate-950"
+                                class="clay-pill inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-xs font-semibold text-white hover:text-[#34D399]"
                             >
                                 <span>Buka Dashboard</span>
                                 <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
@@ -765,14 +779,14 @@
                         data-motion-reveal
                         data-delay="110"
                         data-framer-tilt
-                        class="framer-card flex flex-col justify-between rounded-2xl border border-slate-700/50 bg-[#172130]/90 p-5 shadow-xl"
+                        class="clay-card framer-card flex flex-col justify-between rounded-3xl p-5"
                     >
                         <div>
                             <div class="flex items-center justify-between gap-2">
-                                <div class="flex h-10 w-10 items-center justify-center rounded-xl border border-emerald-400/30 bg-emerald-400/15 text-lg text-emerald-400">
+                                <div class="clay-icon-badge flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-br from-[#34D399] to-teal-500 text-lg text-slate-950">
                                     <i class="fa-brands fa-whatsapp"></i>
                                 </div>
-                                <span class="rounded-full bg-amber-400/15 px-2.5 py-0.5 text-[11px] font-bold text-amber-300">
+                                <span class="clay-pill rounded-full px-2.5 py-0.5 text-[11px] font-bold text-amber-300">
                                     <span x-text="replyCount"></span> antre
                                 </span>
                             </div>
@@ -782,12 +796,12 @@
                             </p>
                         </div>
 
-                        <div class="mt-5 pt-3 border-t border-slate-800/80 flex items-center justify-between">
+                        <div class="mt-5 pt-3 border-t border-white/[0.06] flex items-center justify-between">
                             <span class="text-xs font-mono text-slate-400">2-Arah + Chatbot</span>
                             <a
                                 href="{{ route('dashboard.whatsapp') }}"
                                 @click.prevent="navigate('whatsapp', '{{ route('dashboard.whatsapp') }}')"
-                                class="btn-framer inline-flex items-center gap-1.5 rounded-full border border-slate-600/80 bg-slate-800/80 px-4 py-1.5 text-xs font-semibold text-white hover:bg-white hover:text-slate-950"
+                                class="clay-pill inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-xs font-semibold text-white hover:text-[#34D399]"
                             >
                                 <span>Buka Dashboard</span>
                                 <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
@@ -800,14 +814,14 @@
                         data-motion-reveal
                         data-delay="180"
                         data-framer-tilt
-                        class="framer-card flex flex-col justify-between rounded-2xl border border-slate-700/50 bg-[#172130]/90 p-5 shadow-xl"
+                        class="clay-card framer-card flex flex-col justify-between rounded-3xl p-5"
                     >
                         <div>
                             <div class="flex items-center justify-between gap-2">
-                                <div class="flex h-10 w-10 items-center justify-center rounded-xl border border-sky-400/30 bg-sky-400/15 text-base text-sky-400">
+                                <div class="clay-icon-badge flex h-11 w-11 items-center justify-center rounded-2xl bg-gradient-to-br from-sky-300 to-cyan-500 text-base text-slate-950">
                                     <i class="fa-solid fa-briefcase"></i>
                                 </div>
-                                <span class="rounded-full bg-sky-500/15 px-2.5 py-0.5 text-[11px] font-bold text-sky-300">
+                                <span class="clay-pill rounded-full px-2.5 py-0.5 text-[11px] font-bold text-sky-300">
                                     <span x-text="newJobsCount"></span> baru
                                 </span>
                             </div>
@@ -817,12 +831,12 @@
                             </p>
                         </div>
 
-                        <div class="mt-5 pt-3 border-t border-slate-800/80 flex items-center justify-between">
+                        <div class="mt-5 pt-3 border-t border-white/[0.06] flex items-center justify-between">
                             <span class="text-xs font-mono text-slate-400">{{ $dealJobsCount }} deal</span>
                             <a
                                 href="{{ route('dashboard.freelance') }}"
                                 @click.prevent="navigate('freelance', '{{ route('dashboard.freelance') }}')"
-                                class="btn-framer inline-flex items-center gap-1.5 rounded-full border border-slate-600/80 bg-slate-800/80 px-4 py-1.5 text-xs font-semibold text-white hover:bg-white hover:text-slate-950"
+                                class="clay-pill inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 text-xs font-semibold text-white hover:text-[#34D399]"
                             >
                                 <span>Buka Dashboard</span>
                                 <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i>
@@ -835,7 +849,7 @@
                 <div
                     id="hustle-timeline"
                     style="--timeline-progress: 0;"
-                    class="relative rounded-3xl border border-slate-800/80 bg-[#121a26]/85 p-5 sm:p-8 shadow-2xl"
+                    class="clay-card relative rounded-3xl p-5 sm:p-8"
                 >
                     <div data-motion-reveal class="flex flex-wrap items-end justify-between gap-4 border-b border-slate-800/90 pb-6">
                         <div>
@@ -1196,7 +1210,7 @@
                 <div
                     data-motion-reveal
                     data-delay="20"
-                    class="framer-card xl:col-span-5 flex h-full flex-col rounded-2xl border {{ $budgetSummary['is_over_budget_today'] ? 'border-rose-500/45' : 'border-slate-700/50' }} bg-[#182230]/90 p-5 backdrop-blur-xl shadow-xl"
+                    class="clay-card framer-card xl:col-span-5 flex h-full flex-col rounded-3xl p-5 {{ $budgetSummary['is_over_budget_today'] ? 'border-rose-500/45' : '' }}"
                 >
                     <div class="flex items-start justify-between gap-3">
                         <div>
@@ -1206,30 +1220,30 @@
                         <button
                             type="button"
                             @click="cycleModalOpen = true"
-                            class="btn-framer rounded-full border border-slate-700 bg-slate-800/80 px-3 py-1 text-xs font-semibold text-slate-200 hover:bg-slate-700 cursor-pointer"
+                            class="clay-pill rounded-full px-3.5 py-1.5 text-xs font-semibold text-slate-200 hover:text-white cursor-pointer"
                         >
                             Atur Siklus
                         </button>
                     </div>
 
-                    {{-- Hero Daily Allowance --}}
-                    <div class="mt-3.5 rounded-2xl border {{ $budgetSummary['is_over_budget_today'] ? 'border-rose-500/40 bg-rose-950/30' : 'border-emerald-500/30 bg-emerald-950/20' }} p-4">
+                    {{-- Hero Daily Allowance (Sunken Clay Inset Container) --}}
+                    <div class="clay-inset mt-3.5 rounded-2xl p-4 {{ $budgetSummary['is_over_budget_today'] ? 'border-rose-500/35' : 'border-emerald-500/20' }}">
                         <div class="flex flex-wrap items-baseline justify-between gap-2">
                             <div
                                 data-count-to="{{ $budgetSummary['jatah_hari_ini'] }}"
                                 data-count-prefix="Rp "
-                                class="text-3xl font-extrabold tracking-tight {{ $budgetSummary['is_over_budget_today'] ? 'text-rose-400' : 'text-emerald-400' }}"
+                                class="text-3xl font-extrabold tracking-tight {{ $budgetSummary['is_over_budget_today'] ? 'text-rose-400' : 'text-[#34D399] drop-shadow-[0_0_14px_rgba(52,211,153,0.3)]' }}"
                             >
                                 Rp {{ number_format($budgetSummary['jatah_hari_ini'], 0, ',', '.') }}
                             </div>
-                            <span class="rounded-full px-2.5 py-0.5 text-xs font-semibold {{ $budgetSummary['is_over_budget_today'] ? 'bg-rose-500/20 text-rose-300 animate-pulse' : 'bg-emerald-500/20 text-emerald-300' }}">
+                            <span class="clay-pill rounded-full px-3 py-0.5 text-xs font-semibold {{ $budgetSummary['is_over_budget_today'] ? 'text-rose-300 animate-pulse' : 'text-[#34D399]' }}">
                                 {{ $budgetSummary['is_over_budget_today'] ? 'Melebihi Batas!' : 'Aman Hari Ini' }}
                             </span>
                         </div>
 
-                        <div class="mt-2.5 h-1.5 w-full overflow-hidden rounded-full bg-slate-900/90">
+                        <div class="mt-2.5 h-2 w-full overflow-hidden rounded-full bg-[#0b1016] p-0.5">
                             <div
-                                class="h-full rounded-full transition-all duration-700 ease-out {{ $budgetSummary['is_over_budget_today'] ? 'bg-gradient-to-r from-rose-500 to-amber-500' : 'bg-gradient-to-r from-emerald-500 to-teal-400' }}"
+                                class="h-full rounded-full transition-all duration-700 ease-out {{ $budgetSummary['is_over_budget_today'] ? 'bg-gradient-to-r from-rose-500 to-amber-500' : 'bg-gradient-to-r from-[#34D399] to-teal-300 shadow-[0_0_8px_rgba(52,211,153,0.45)]' }}"
                                 style="width: {{ $budgetSpendRatio }}%"
                             ></div>
                         </div>
@@ -1241,18 +1255,18 @@
                         @else
                             <p class="mt-2 text-xs text-slate-400">
                                 Keluar hari ini: <strong class="text-slate-200">Rp {{ number_format($budgetSummary['pengeluaran_hari_ini'], 0, ',', '.') }}</strong>
-                                • Sisa aman: <strong class="text-emerald-400">Rp {{ number_format(max(0, $budgetSummary['jatah_hari_ini'] - $budgetSummary['pengeluaran_hari_ini']), 0, ',', '.') }}</strong>
+                                • Sisa aman: <strong class="text-[#34D399]">Rp {{ number_format(max(0, $budgetSummary['jatah_hari_ini'] - $budgetSummary['pengeluaran_hari_ini']), 0, ',', '.') }}</strong>
                             </p>
                         @endif
 
-                        <div class="mt-3 grid grid-cols-3 gap-2 border-t border-slate-800/80 pt-2.5 text-xs">
+                        <div class="mt-3 grid grid-cols-3 gap-2 border-t border-white/[0.06] pt-2.5 text-xs">
                             <div>
                                 <span class="block text-[11px] text-slate-400">Dana Bebas</span>
                                 <span class="font-semibold {{ ($budgetSummary['available_balance'] ?? $budgetSummary['sisa_saldo']) < 0 ? 'text-rose-400' : 'text-white' }}">Rp {{ number_format($budgetSummary['available_balance'] ?? $budgetSummary['sisa_saldo'], 0, ',', '.') }}</span>
                             </div>
                             <div>
                                 <span class="block text-[11px] text-slate-400">Total Masuk</span>
-                                <span class="font-semibold text-emerald-400">+Rp {{ number_format($budgetSummary['total_income'], 0, ',', '.') }}</span>
+                                <span class="font-semibold text-[#34D399]">+Rp {{ number_format($budgetSummary['total_income'], 0, ',', '.') }}</span>
                             </div>
                             <div>
                                 <span class="block text-[11px] text-slate-400">Sisa Siklus</span>
@@ -1263,7 +1277,7 @@
                         <button
                             type="button"
                             @click="switchFinanceTab('bills')"
-                            class="mt-2.5 flex w-full items-center justify-between rounded-xl border border-slate-800/80 bg-[#101722]/75 px-3 py-1.5 text-[11px] hover:border-amber-400/40 transition cursor-pointer"
+                            class="clay-subcard mt-3 flex w-full items-center justify-between rounded-xl px-3.5 py-2 text-[11px] hover:border-amber-400/40 transition cursor-pointer"
                         >
                             <span class="inline-flex items-center gap-1.5 text-slate-300">
                                 <i class="fa-solid fa-file-invoice-dollar text-amber-400"></i>
@@ -1275,11 +1289,11 @@
                         </button>
                     </div>
 
-                    {{-- Quick Input Triggers --}}
-                    <div class="mt-3 grid grid-cols-3 gap-2">
-                        <button type="button" @click="openQuick('expense')" class="btn-framer inline-flex items-center justify-center gap-1.5 rounded-full border border-rose-500/35 bg-rose-500/10 py-2 text-xs font-semibold text-rose-300 hover:bg-rose-500/20 cursor-pointer"><i class="fa-solid fa-minus text-[10px]"></i><span>Keluar</span></button>
-                        <button type="button" @click="openQuick('income')" class="btn-framer inline-flex items-center justify-center gap-1.5 rounded-full border border-emerald-500/35 bg-emerald-500/10 py-2 text-xs font-semibold text-emerald-300 hover:bg-emerald-500/20 cursor-pointer"><i class="fa-solid fa-plus text-[10px]"></i><span>Masuk</span></button>
-                        <button type="button" @click="openQuick('wishlist')" class="btn-framer inline-flex items-center justify-center gap-1.5 rounded-full border border-amber-400/35 bg-amber-400/10 py-2 text-xs font-semibold text-amber-300 hover:bg-amber-400/20 cursor-pointer"><i class="fa-solid fa-hourglass-half text-[10px]"></i><span>Wishlist</span></button>
+                    {{-- Quick Input Tactile Clay Triggers --}}
+                    <div class="mt-3 grid grid-cols-3 gap-2.5">
+                        <button type="button" @click="openQuick('expense')" class="clay-pill inline-flex items-center justify-center gap-1.5 rounded-full border-rose-500/30 py-2 text-xs font-semibold text-rose-300 cursor-pointer"><i class="fa-solid fa-minus text-[10px]"></i><span>Keluar</span></button>
+                        <button type="button" @click="openQuick('income')" class="clay-pill inline-flex items-center justify-center gap-1.5 rounded-full border-emerald-500/30 py-2 text-xs font-semibold text-[#34D399] cursor-pointer"><i class="fa-solid fa-plus text-[10px]"></i><span>Masuk</span></button>
+                        <button type="button" @click="openQuick('wishlist')" class="clay-pill inline-flex items-center justify-center gap-1.5 rounded-full border-amber-400/30 py-2 text-xs font-semibold text-amber-300 cursor-pointer"><i class="fa-solid fa-hourglass-half text-[10px]"></i><span>Wishlist</span></button>
                     </div>
 
                     {{-- Quick Transaction Inline Form --}}
@@ -1289,32 +1303,32 @@
                         x-transition
                         method="POST"
                         action="{{ route('transactions.store') }}"
-                        class="mt-3 rounded-xl border border-slate-700/70 bg-[#101722] p-3.5 space-y-2.5"
+                        class="clay-inset mt-3 rounded-2xl p-3.5 space-y-2.5"
                     >
                         @csrf
                         <div class="flex items-center justify-between">
                             <div class="flex gap-1.5">
-                                <button type="button" @click="txType = 'expense'" :class="txType === 'expense' ? 'bg-rose-600 text-white' : 'bg-slate-800 text-slate-400'" class="rounded-full px-2.5 py-1 text-xs font-semibold cursor-pointer">Keluar</button>
-                                <button type="button" @click="txType = 'income'" :class="txType === 'income' ? 'bg-emerald-600 text-white' : 'bg-slate-800 text-slate-400'" class="rounded-full px-2.5 py-1 text-xs font-semibold cursor-pointer">Masuk</button>
-                                <button type="button" @click="txType = 'wishlist'" :class="txType === 'wishlist' ? 'bg-amber-400 text-slate-950' : 'bg-slate-800 text-slate-400'" class="rounded-full px-2.5 py-1 text-xs font-semibold cursor-pointer">Wishlist 48j</button>
+                                <button type="button" @click="txType = 'expense'" :class="txType === 'expense' ? 'bg-rose-600 text-white' : 'clay-pill text-slate-400'" class="rounded-full px-3 py-1 text-xs font-semibold cursor-pointer">Keluar</button>
+                                <button type="button" @click="txType = 'income'" :class="txType === 'income' ? 'clay-pill-mint font-bold' : 'clay-pill text-slate-400'" class="rounded-full px-3 py-1 text-xs font-semibold cursor-pointer">Masuk</button>
+                                <button type="button" @click="txType = 'wishlist'" :class="txType === 'wishlist' ? 'bg-amber-400 text-slate-950 font-bold' : 'clay-pill text-slate-400'" class="rounded-full px-3 py-1 text-xs font-semibold cursor-pointer">Wishlist 48j</button>
                             </div>
                             <button type="button" @click="quickOpen = false" class="text-xs text-slate-400 hover:text-white cursor-pointer">Tutup</button>
                         </div>
 
                         <input type="hidden" name="type" :value="txType">
 
-                        <input x-ref="amountInput" x-model="amount" type="number" name="amount" min="1" required inputmode="numeric" placeholder="Nominal (Rp)..." class="w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-white placeholder:text-slate-500 focus:border-amber-400 focus:outline-none">
+                        <input x-ref="amountInput" x-model="amount" type="number" name="amount" min="1" required inputmode="numeric" placeholder="Nominal (Rp)..." class="clay-inset w-full rounded-xl px-3.5 py-2.5 text-sm text-white placeholder:text-slate-500 focus:border-emerald-400/60 focus:outline-none">
 
                         <div class="flex flex-wrap gap-1.5">
-                            <button type="button" @click="addChip(10000)" class="rounded-full bg-slate-800 px-2.5 py-0.5 text-[11px] text-slate-300 hover:bg-slate-700 cursor-pointer">+10rb</button>
-                            <button type="button" @click="addChip(25000)" class="rounded-full bg-slate-800 px-2.5 py-0.5 text-[11px] text-slate-300 hover:bg-slate-700 cursor-pointer">+25rb</button>
-                            <button type="button" @click="addChip(50000)" class="rounded-full bg-slate-800 px-2.5 py-0.5 text-[11px] text-slate-300 hover:bg-slate-700 cursor-pointer">+50rb</button>
-                            <button type="button" @click="addChip(100000)" class="rounded-full bg-slate-800 px-2.5 py-0.5 text-[11px] text-slate-300 hover:bg-slate-700 cursor-pointer">+100rb</button>
+                            <button type="button" @click="addChip(10000)" class="clay-pill rounded-full px-2.5 py-0.5 text-[11px] text-slate-300 cursor-pointer">+10rb</button>
+                            <button type="button" @click="addChip(25000)" class="clay-pill rounded-full px-2.5 py-0.5 text-[11px] text-slate-300 cursor-pointer">+25rb</button>
+                            <button type="button" @click="addChip(50000)" class="clay-pill rounded-full px-2.5 py-0.5 text-[11px] text-slate-300 cursor-pointer">+50rb</button>
+                            <button type="button" @click="addChip(100000)" class="clay-pill rounded-full px-2.5 py-0.5 text-[11px] text-slate-300 cursor-pointer">+100rb</button>
                         </div>
 
-                        <input x-model="note" type="text" name="note" required maxlength="255" :placeholder="txType === 'wishlist' ? 'Barang impulsif apa?' : 'Catatan transaksi...'" class="w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-sm text-white placeholder:text-slate-500 focus:border-amber-400 focus:outline-none">
+                        <input x-model="note" type="text" name="note" required maxlength="255" :placeholder="txType === 'wishlist' ? 'Barang impulsif apa?' : 'Catatan transaksi...'" class="clay-inset w-full rounded-xl px-3.5 py-2.5 text-sm text-white placeholder:text-slate-500 focus:border-emerald-400/60 focus:outline-none">
 
-                        <button type="submit" class="btn-framer btn-sheen w-full rounded-full bg-white px-4 py-2 text-xs font-bold text-slate-950 hover:bg-slate-100 cursor-pointer">
+                        <button type="submit" class="clay-pill-white w-full rounded-full px-4 py-2 text-xs font-bold cursor-pointer">
                             Simpan Transaksi
                         </button>
                     </form>
@@ -1435,9 +1449,9 @@
                 <div
                     data-motion-reveal
                     data-delay="90"
-                    class="framer-card xl:col-span-7 flex h-full flex-col rounded-2xl border border-slate-700/50 bg-[#182230]/90 p-5 backdrop-blur-xl shadow-xl"
+                    class="clay-card framer-card xl:col-span-7 flex h-full flex-col rounded-3xl p-5"
                 >
-                    <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800/90 pb-3.5">
+                    <div class="flex flex-wrap items-center justify-between gap-3 border-b border-white/[0.06] pb-3.5">
                         <div>
                             <span class="text-xs font-semibold uppercase tracking-wider text-amber-400">Intelijen Keuangan</span>
                             <h2 class="text-base font-bold text-white">Analitik, Simulator, m-Banking, Timeline &amp; Tagihan</h2>
@@ -1445,7 +1459,7 @@
 
                         <div
                             x-pill="financeTab"
-                            class="relative flex flex-wrap gap-1 rounded-full border border-slate-700/60 bg-[#101722] p-1 text-xs font-semibold"
+                            class="clay-inset relative flex flex-wrap gap-1 rounded-full p-1 text-xs font-semibold"
                         >
                             <div data-layout-pill aria-hidden="true" class="pointer-events-none absolute left-0 top-0 z-0 rounded-full bg-white shadow-md opacity-0"></div>
                             <button type="button" data-pill-value="analytics" @click="switchFinanceTab('analytics')" :class="financeTab === 'analytics' ? 'text-slate-950' : 'text-slate-400 hover:text-white'" class="relative z-10 inline-flex items-center gap-1.5 rounded-full px-3 py-1 transition-colors cursor-pointer"><i class="fa-solid fa-chart-column text-[11px]"></i><span>Analitik</span></button>
@@ -1954,22 +1968,22 @@
                 <div
                     data-motion-reveal
                     data-delay="20"
-                    class="framer-card xl:col-span-7 flex h-full flex-col rounded-2xl border border-slate-700/50 bg-[#182230]/90 p-5 backdrop-blur-xl shadow-xl"
+                    class="clay-card framer-card xl:col-span-7 flex h-full flex-col rounded-3xl p-5"
                 >
                     <div class="flex flex-wrap items-center justify-between gap-2">
                         <div>
                             <span class="text-xs font-semibold uppercase tracking-wider text-amber-400">Anti-Lupa Chat</span>
                             <div class="flex items-center gap-2">
                                 <h2 class="text-base font-bold text-white">Reply Queue</h2>
-                                <span x-show="botSettings.bot_enabled" x-cloak class="inline-flex items-center gap-1 rounded-full border border-amber-400/40 bg-amber-400/15 px-2 py-0.5 text-[10px] font-bold text-amber-300">
+                                <span x-show="botSettings.bot_enabled" x-cloak class="clay-pill inline-flex items-center gap-1 rounded-full border-amber-400/35 px-2.5 py-0.5 text-[10px] font-bold text-amber-300">
                                     <i class="fa-solid fa-robot"></i>
                                     <span x-text="botSettings.afk_mode ? 'Bot + AFK ON' : 'Bot ON'"></span>
                                 </span>
                             </div>
                         </div>
                         <div class="flex items-center gap-2">
-                            <button type="button" @click="refreshQueue(true)" :disabled="syncingQueue" class="btn-framer inline-flex items-center gap-1.5 rounded-full border border-slate-700 bg-slate-800/80 px-3 py-1 text-xs font-semibold text-slate-200 hover:bg-slate-700 disabled:opacity-60 cursor-pointer"><i class="fa-solid fa-rotate-right text-[11px]" :class="syncingQueue ? 'fa-spin' : ''"></i><span x-text="syncingQueue ? 'Sync...' : 'Sync'"></span></button>
-                            <span class="inline-flex items-center gap-1.5 rounded-full bg-slate-800 px-3 py-1 text-xs font-semibold text-white">
+                            <button type="button" @click="refreshQueue(true)" :disabled="syncingQueue" class="clay-pill inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold text-slate-200 hover:text-white disabled:opacity-60 cursor-pointer"><i class="fa-solid fa-rotate-right text-[11px]" :class="syncingQueue ? 'fa-spin' : ''"></i><span x-text="syncingQueue ? 'Sync...' : 'Sync'"></span></button>
+                            <span class="clay-pill inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold text-white">
                                 <span x-show="items.length > 0" class="h-1.5 w-1.5 rounded-full bg-amber-400 animate-pulse"></span>
                                 <span x-text="items.length"></span> antre
                             </span>
@@ -1977,33 +1991,33 @@
                     </div>
 
                     {{-- Quick-Dump Input --}}
-                    <form @submit.prevent="addItem()" action="{{ route('reply-queues.store') }}" method="POST" class="mt-3.5 space-y-2">
+                    <form @submit.prevent="addItem()" action="{{ route('reply-queues.store') }}" method="POST" class="mt-3.5 space-y-2.5">
                         @csrf
-                        <div class="flex flex-col gap-2 sm:flex-row">
-                            <input x-model="contactName" name="contact_name" type="text" required placeholder="Nama orang / grup yang perlu dibalas + Enter..." class="flex-1 rounded-xl border border-slate-700 bg-[#101722] px-3.5 py-2.5 text-sm text-white placeholder:text-slate-500 focus:border-amber-400 focus:outline-none">
-                            <input x-show="platform === 'WhatsApp'" x-model="phoneNumber" name="phone_number" type="text" inputmode="tel" placeholder="No. WA (0812... opsional)" class="sm:w-44 rounded-xl border border-slate-700 bg-[#101722] px-3 py-2.5 text-xs text-white placeholder:text-slate-500 focus:border-emerald-400 focus:outline-none">
+                        <div class="flex flex-col gap-2.5 sm:flex-row">
+                            <input x-model="contactName" name="contact_name" type="text" required placeholder="Nama orang / grup + Enter..." class="clay-inset flex-1 rounded-2xl px-4 py-2.5 text-sm text-white placeholder:text-slate-500 focus:border-emerald-400/50 focus:outline-none">
+                            <input x-show="platform === 'WhatsApp'" x-model="phoneNumber" name="phone_number" type="text" inputmode="tel" placeholder="No. WA (0812...)" class="clay-inset sm:w-44 rounded-2xl px-3.5 py-2.5 text-xs text-white placeholder:text-slate-500 focus:border-emerald-400/50 focus:outline-none">
                         </div>
                         <div class="flex flex-wrap items-center justify-between gap-2">
                             <div class="flex items-center gap-2">
-                                <select x-model="platform" name="platform" class="rounded-full border border-slate-700 bg-[#101722] px-3 py-1.5 text-xs font-medium text-slate-200 focus:outline-none">
-                                    <option value="WhatsApp">WhatsApp</option>
-                                    <option value="Discord">Discord</option>
-                                    <option value="Telegram">Telegram</option>
-                                    <option value="Email">Email</option>
+                                <select x-model="platform" name="platform" class="clay-pill rounded-full px-3.5 py-1.5 text-xs font-semibold text-slate-200 focus:outline-none cursor-pointer">
+                                    <option value="WhatsApp" class="bg-[#161D26]">WhatsApp</option>
+                                    <option value="Discord" class="bg-[#161D26]">Discord</option>
+                                    <option value="Telegram" class="bg-[#161D26]">Telegram</option>
+                                    <option value="Email" class="bg-[#161D26]">Email</option>
                                 </select>
-                                <button type="button" @click="priority = priority === 'client' ? 'normal' : 'client'" :class="priority === 'client' ? 'border-rose-500/50 bg-rose-500/20 text-rose-300' : 'border-slate-700 bg-[#101722] text-slate-300'" class="btn-framer inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold cursor-pointer">
+                                <button type="button" @click="priority = priority === 'client' ? 'normal' : 'client'" :class="priority === 'client' ? 'border-rose-500/45 text-rose-300' : 'text-slate-200'" class="clay-pill inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold cursor-pointer">
                                     <i x-show="priority === 'client'" class="fa-solid fa-fire text-[11px]"></i>
                                     <span x-text="priority === 'client' ? 'Klien' : 'Normal'"></span>
                                 </button>
                             </div>
-                            <button type="submit" :disabled="submitting" class="btn-framer btn-sheen rounded-full bg-white px-4 py-1.5 text-xs font-bold text-slate-950 hover:bg-slate-100 cursor-pointer">+ Catat Chat</button>
+                            <button type="submit" :disabled="submitting" class="clay-pill-white rounded-full px-4 py-1.5 text-xs font-bold cursor-pointer">+ Catat Chat</button>
                         </div>
                     </form>
 
-                    {{-- Filter Pills with Sliding Pill --}}
+                    {{-- Filter Pills with Recessed Clay Tray --}}
                     <div
                         x-pill="queueFilter"
-                        class="relative mt-3 inline-flex w-fit flex-wrap gap-1 rounded-full border border-slate-700/60 bg-[#101722] p-1"
+                        class="clay-inset relative mt-3.5 inline-flex w-fit flex-wrap gap-1 rounded-full p-1"
                     >
                         <div
                             data-layout-pill
@@ -2046,11 +2060,11 @@
                         </template>
 
                         <template x-for="item in filteredQueue" :key="item.id">
-                            <div :class="item.priority === 'client' ? 'border-rose-500/35 bg-rose-950/20' : 'border-slate-700/60 bg-[#101722]/85'" class="rounded-xl border px-3.5 py-2.5 transition">
+                            <div :class="item.priority === 'client' ? 'border-rose-500/35 bg-gradient-to-br from-[#2a1f28] to-[#19151c]' : ''" class="clay-subcard rounded-2xl px-4 py-3 transition">
                                 <div class="flex items-center justify-between gap-3">
                                     <div class="min-w-0">
                                         <div class="flex flex-wrap items-center gap-2">
-                                            <span x-show="item.priority === 'client'" class="rounded-full bg-rose-500/20 px-2 py-0.5 text-[10px] font-bold uppercase text-rose-300">KLIEN</span>
+                                            <span x-show="item.priority === 'client'" class="clay-pill rounded-full border-rose-500/40 px-2.5 py-0.5 text-[10px] font-bold uppercase text-rose-300">KLIEN</span>
                                             <span class="truncate text-sm font-semibold text-white" x-text="item.contact_name"></span>
                                         </div>
                                         <p x-show="item.last_message" class="mt-0.5 truncate text-xs italic text-slate-300/90" x-text="`“${item.last_message}”`"></p>
@@ -2062,10 +2076,10 @@
                                     </div>
 
                                     <div class="flex items-center gap-1.5 shrink-0">
-                                        <button type="button" x-show="item.can_direct_reply" @click="toggleInlineReply(item.id)" :class="replyingId === item.id ? 'bg-white text-slate-950' : 'border-amber-400/40 bg-amber-400/15 text-amber-300'" class="btn-framer inline-flex items-center gap-1 rounded-full border px-3 py-1 text-[11px] font-semibold cursor-pointer"><i class="fa-regular fa-comment-dots text-[11px]"></i><span>Balas</span></button>
-                                        <a x-show="item.whatsapp_url" :href="item.whatsapp_url" target="_blank" rel="noopener noreferrer" class="btn-framer inline-flex items-center gap-1 rounded-full border border-emerald-500/35 bg-emerald-500/15 px-2.5 py-1 text-[11px] font-semibold text-emerald-300"><span>WA</span><i class="fa-solid fa-arrow-up-right-from-square text-[9px]"></i></a>
-                                        <a x-show="!item.whatsapp_url && item.platform === 'WhatsApp'" href="https://web.whatsapp.com" target="_blank" rel="noopener noreferrer" class="btn-framer inline-flex items-center gap-1 rounded-full border border-slate-700 bg-slate-800 px-2.5 py-1 text-[11px] text-slate-300"><span>WA Web</span><i class="fa-solid fa-arrow-up-right-from-square text-[9px]"></i></a>
-                                        <button type="button" @click="markReplied(item.id)" title="Tandai sudah dibalas" class="btn-framer inline-flex h-8 w-8 items-center justify-center rounded-full border border-emerald-500/35 bg-emerald-500/15 text-emerald-300 hover:bg-emerald-500 hover:text-slate-950 cursor-pointer"><i class="fa-solid fa-check text-xs"></i></button>
+                                        <button type="button" x-show="item.can_direct_reply" @click="toggleInlineReply(item.id)" :class="replyingId === item.id ? 'clay-pill-white font-bold' : 'clay-pill border-amber-400/35 text-amber-300'" class="inline-flex items-center gap-1 rounded-full px-3 py-1 text-[11px] font-semibold cursor-pointer"><i class="fa-regular fa-comment-dots text-[11px]"></i><span>Balas</span></button>
+                                        <a x-show="item.whatsapp_url" :href="item.whatsapp_url" target="_blank" rel="noopener noreferrer" class="clay-pill inline-flex items-center gap-1 rounded-full border-emerald-500/30 px-2.5 py-1 text-[11px] font-semibold text-[#34D399]"><span>WA</span><i class="fa-solid fa-arrow-up-right-from-square text-[9px]"></i></a>
+                                        <a x-show="!item.whatsapp_url && item.platform === 'WhatsApp'" href="https://web.whatsapp.com" target="_blank" rel="noopener noreferrer" class="clay-pill inline-flex items-center gap-1 rounded-full px-3 py-1 text-[11px] font-medium text-slate-200 hover:text-white"><span>WA Web</span><i class="fa-solid fa-arrow-up-right-from-square text-[9px]"></i></a>
+                                        <button type="button" @click="markReplied(item.id)" title="Tandai sudah dibalas" class="clay-pill-mint inline-flex h-8 w-8 items-center justify-center rounded-full cursor-pointer"><i class="fa-solid fa-check text-xs"></i></button>
                                     </div>
                                 </div>
 
@@ -2090,28 +2104,28 @@
                 <div
                     data-motion-reveal
                     data-delay="90"
-                    class="framer-card xl:col-span-5 flex h-full flex-col rounded-2xl border border-slate-700/50 bg-[#182230]/90 p-5 backdrop-blur-xl shadow-xl"
+                    class="clay-card framer-card xl:col-span-5 flex h-full flex-col rounded-3xl p-5"
                 >
-                    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3.5">
+                    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-white/[0.06] pb-3.5">
                         <div>
                             <span class="text-xs font-semibold uppercase tracking-wider text-amber-400">WhatsApp 2-Arah &amp; Bot</span>
                             <h2 class="text-base font-bold text-white">Koneksi WAHA &amp; Chatbot</h2>
                         </div>
                         <span
                             :class="{
-                                'bg-emerald-500/20 text-emerald-300': wahaStatus.status === 'WORKING',
-                                'bg-amber-400/20 text-amber-300': wahaStatus.status === 'SCAN_QR_CODE' || wahaStatus.status === 'STARTING',
-                                'bg-rose-500/20 text-rose-300': wahaStatus.status === 'OFFLINE' || wahaStatus.status === 'ERROR',
-                                'bg-slate-800 text-slate-300': wahaStatus.status === 'STOPPED',
+                                'border-emerald-500/35 text-[#34D399]': wahaStatus.status === 'WORKING',
+                                'border-amber-400/35 text-amber-300': wahaStatus.status === 'SCAN_QR_CODE' || wahaStatus.status === 'STARTING',
+                                'border-rose-500/35 text-rose-300': wahaStatus.status === 'OFFLINE' || wahaStatus.status === 'ERROR',
+                                'text-slate-300': wahaStatus.status === 'STOPPED',
                             }"
-                            class="rounded-full px-2.5 py-0.5 text-[11px] font-bold"
+                            class="clay-pill rounded-full px-3 py-1 text-[11px] font-bold"
                             x-text="wahaStatus.status"
                         ></span>
                     </div>
 
                     <div
                         x-pill="waTab"
-                        class="relative mt-3 grid grid-cols-3 gap-1 rounded-full border border-slate-700/60 bg-[#101722] p-1 text-xs font-semibold"
+                        class="clay-inset relative mt-3.5 grid grid-cols-3 gap-1 rounded-full p-1 text-xs font-semibold"
                     >
                         <div data-layout-pill aria-hidden="true" class="pointer-events-none absolute left-0 top-0 z-0 rounded-full bg-white shadow-md opacity-0"></div>
                         <button type="button" data-pill-value="waha" @click="waTab = 'waha'" :class="waTab === 'waha' ? 'text-slate-950' : 'text-slate-400 hover:text-white'" class="relative z-10 rounded-full py-1.5 transition-colors cursor-pointer">Koneksi QR</button>
@@ -2119,14 +2133,14 @@
                         <button type="button" data-pill-value="macrodroid" @click="waTab = 'macrodroid'" :class="waTab === 'macrodroid' ? 'text-slate-950' : 'text-slate-400 hover:text-white'" class="relative z-10 rounded-full py-1.5 transition-colors cursor-pointer">MacroDroid</button>
                     </div>
 
-                    <div class="mt-4 flex-1 max-h-[470px] overflow-y-auto custom-scroll pr-1">
+                    <div class="mt-4 flex-1 max-h-[520px] overflow-y-auto custom-scroll pr-1">
                         {{-- TAB: WAHA --}}
                         <div x-show="waTab === 'waha'" class="space-y-3 text-xs">
-                            <div class="rounded-xl border border-slate-800 bg-[#101722]/85 p-3.5 space-y-3">
+                            <div class="clay-inset rounded-2xl p-4 space-y-3">
                                 <p class="text-[11px] text-slate-400" x-text="wahaStatus.error || (wahaStatus.me?.id ? `Terhubung sebagai +${String(wahaStatus.me.id).split('@')[0]}` : 'WAHA Bridge siap di port 3000.')"></p>
-                                <div class="flex flex-wrap gap-2">
-                                    <button type="button" @click="checkWahaStatus()" class="btn-framer inline-flex items-center gap-1.5 rounded-full border border-slate-700 bg-slate-800 px-3 py-1.5 text-xs font-semibold text-white hover:bg-slate-700 cursor-pointer"><i class="fa-solid fa-rotate-right text-[11px]"></i><span>Cek Status</span></button>
-                                    <button type="button" @click="startWahaSession()" :disabled="startingWaha" class="btn-framer btn-sheen rounded-full bg-white px-4 py-1.5 text-xs font-bold text-slate-950 hover:bg-slate-100 disabled:opacity-50 cursor-pointer" x-text="startingWaha ? 'Menyalakan...' : 'Mulai & Tampilkan QR'"></button>
+                                <div class="flex flex-wrap gap-2.5">
+                                    <button type="button" @click="checkWahaStatus()" class="clay-pill inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold text-white cursor-pointer"><i class="fa-solid fa-rotate-right text-[11px]"></i><span>Cek Status</span></button>
+                                    <button type="button" @click="startWahaSession()" :disabled="startingWaha" class="clay-pill-white rounded-full px-4 py-1.5 text-xs font-bold disabled:opacity-50 cursor-pointer" x-text="startingWaha ? 'Menyalakan...' : 'Mulai & Tampilkan QR'"></button>
                                 </div>
 
                                 <div x-cloak x-show="wahaStatus.status === 'STARTING' || startingWaha" aria-label="Menyiapkan QR WhatsApp" class="skeleton-card rounded-2xl border border-amber-400/30 bg-[#101722]/90 p-4 flex flex-col items-center gap-3 text-center">
@@ -2286,20 +2300,85 @@ Query Params:
                 x-transition:enter-end="opacity-100 translate-y-0"
                 x-data="freelanceRadar(@js($initialJobs), {{ $dealJobsCount }}, @js($lastSyncedAt), @js($initialRadarSettings))"
                 @hustle:section-changed.window="if ($event.detail === 'freelance') { triggerAutoCheckIfDue(); }"
-                class="grid grid-cols-1 gap-5 xl:grid-cols-12 items-stretch"
+                class="space-y-5"
             >
+                {{-- ROW 1: 4 TACTILE 3D PASTEL-TINTED CLAY METRIC CARDS --}}
+                <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+                    <button
+                        type="button"
+                        @click="filterStatus = 'all'; filterMatchOnly = false"
+                        class="clay-kpi-mint framer-card flex items-center justify-between rounded-3xl p-4 text-left cursor-pointer"
+                    >
+                        <div>
+                            <span class="block text-xs font-semibold text-emerald-200/80">Total Radar</span>
+                            <span class="mt-1 block text-3xl font-extrabold tracking-tight text-white" x-text="jobs.length"></span>
+                            <span class="mt-0.5 block text-[11px] text-emerald-300/75">Web Multi-Source Active</span>
+                        </div>
+                        <div class="clay-icon-badge flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-[#34D399] to-teal-500 text-lg text-slate-950">
+                            <i class="fa-solid fa-satellite-dish"></i>
+                        </div>
+                    </button>
+
+                    <button
+                        type="button"
+                        @click="filterMatchOnly = !filterMatchOnly; filterStatus = 'all'"
+                        class="clay-kpi-bronze framer-card flex items-center justify-between rounded-3xl p-4 text-left cursor-pointer"
+                    >
+                        <div>
+                            <span class="block text-xs font-semibold text-amber-200/85">Match Skill</span>
+                            <span class="mt-1 block text-3xl font-extrabold tracking-tight text-white" x-text="superMatchCount"></span>
+                            <span class="mt-0.5 block text-[11px] text-amber-300/75">Sesuai skill target</span>
+                        </div>
+                        <div class="clay-icon-badge flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-amber-300 to-orange-400 text-lg text-slate-950">
+                            <i class="fa-solid fa-award"></i>
+                        </div>
+                    </button>
+
+                    <button
+                        type="button"
+                        @click="filterStatus = 'applied'; filterMatchOnly = false"
+                        class="clay-kpi-cyan framer-card flex items-center justify-between rounded-3xl p-4 text-left cursor-pointer"
+                    >
+                        <div>
+                            <span class="block text-xs font-semibold text-sky-200/85">Sudah Apply</span>
+                            <span class="mt-1 block text-3xl font-extrabold tracking-tight text-white" x-text="countByStatus('applied')"></span>
+                            <span class="mt-0.5 block text-[11px] text-sky-300/75">Proses lamaran</span>
+                        </div>
+                        <div class="clay-icon-badge flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-sky-300 to-cyan-500 text-lg text-slate-950">
+                            <i class="fa-solid fa-paper-plane"></i>
+                        </div>
+                    </button>
+
+                    <button
+                        type="button"
+                        @click="filterStatus = 'interview'; filterMatchOnly = false"
+                        class="clay-kpi-gold framer-card flex items-center justify-between rounded-3xl p-4 text-left cursor-pointer"
+                    >
+                        <div>
+                            <span class="block text-xs font-semibold text-yellow-200/85">Interview</span>
+                            <span class="mt-1 block text-3xl font-extrabold tracking-tight text-white" x-text="countByStatus('interview')"></span>
+                            <span class="mt-0.5 block text-[11px] text-yellow-300/75">Menunggu respon</span>
+                        </div>
+                        <div class="clay-icon-badge flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-yellow-200 to-amber-400 text-lg text-slate-950">
+                            <i class="fa-solid fa-calendar-check"></i>
+                        </div>
+                    </button>
+                </div>
+
+                {{-- ROW 2: RADAR FEED (8 COLS) + FUNNEL & 3D DONUT CHART (4 COLS) --}}
+                <div class="grid grid-cols-1 gap-5 xl:grid-cols-12 items-stretch">
                 {{-- LEFT (8 COLS): FREELANCE RADAR FEED --}}
                 <div
                     data-motion-reveal
                     data-delay="20"
-                    class="framer-card xl:col-span-8 flex h-full flex-col rounded-2xl border border-slate-700/50 bg-[#182230]/90 p-5 backdrop-blur-xl shadow-xl"
+                    class="clay-card framer-card xl:col-span-8 flex h-full flex-col rounded-3xl p-5"
                 >
                     <div class="flex flex-wrap items-center justify-between gap-3">
                         <div>
                             <div class="flex flex-wrap items-center gap-2">
                                 <span class="text-xs font-semibold uppercase tracking-wider text-amber-400">Multi-Source Web Monitor</span>
-                                <span class="inline-flex items-center gap-1 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2 py-0.5 text-[10px] font-semibold text-emerald-300">
-                                    <span class="h-1.5 w-1.5 rounded-full" :class="realtimeOn ? 'bg-emerald-400 animate-pulse' : 'bg-slate-500'"></span>
+                                <span class="clay-pill inline-flex items-center gap-1 rounded-full border-emerald-500/30 px-2.5 py-0.5 text-[10px] font-semibold text-[#34D399]">
+                                    <span class="h-1.5 w-1.5 rounded-full" :class="realtimeOn ? 'bg-[#34D399] animate-pulse' : 'bg-slate-500'"></span>
                                     <span x-text="realtimeOn ? `Live (${nextSyncIn}d)` : 'Manual'"></span>
                                 </span>
                             </div>
@@ -2313,8 +2392,8 @@ Query Params:
                             <button
                                 type="button"
                                 @click="toggleRealtime()"
-                                :class="realtimeOn ? 'border-emerald-500/40 bg-emerald-500/15 text-emerald-300' : 'border-slate-700 bg-slate-800 text-slate-400'"
-                                class="btn-framer inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-[11px] font-semibold cursor-pointer"
+                                :class="realtimeOn ? 'border-emerald-500/40 text-[#34D399]' : 'text-slate-400'"
+                                class="clay-pill inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[11px] font-semibold cursor-pointer"
                             >
                                 <i class="fa-solid fa-tower-broadcast text-[10px]"></i>
                                 <span x-text="realtimeOn ? 'Auto-Monitor ON' : 'Auto-Monitor OFF'"></span>
@@ -2324,8 +2403,8 @@ Query Params:
                                 type="button"
                                 x-show="notifSupported"
                                 @click="enableBrowserNotifications()"
-                                :class="notifGranted ? 'border-sky-400/40 bg-sky-400/15 text-sky-300' : 'border-slate-700 bg-slate-800 text-slate-300 hover:text-white'"
-                                class="btn-framer inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-[11px] font-semibold cursor-pointer"
+                                :class="notifGranted ? 'border-sky-400/40 text-sky-300' : 'text-slate-300 hover:text-white'"
+                                class="clay-pill inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[11px] font-semibold cursor-pointer"
                             >
                                 <i class="fa-solid fa-bell text-[10px]"></i>
                                 <span x-text="notifGranted ? 'Notif Aktif' : 'Notif Live'"></span>
@@ -2333,7 +2412,7 @@ Query Params:
 
                             <form method="POST" action="{{ route('jobs.fetch') }}" @submit.prevent="manualScan()">
                                 @csrf
-                                <button type="submit" :disabled="fetching" class="btn-framer btn-sheen inline-flex items-center gap-1.5 rounded-full bg-white px-4 py-2 text-xs font-bold text-slate-950 hover:bg-slate-100 disabled:opacity-60 cursor-pointer">
+                                <button type="submit" :disabled="fetching" class="clay-pill-white inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-bold disabled:opacity-60 cursor-pointer">
                                     <i class="fa-solid fa-arrows-rotate text-xs" :class="fetching ? 'fa-spin' : ''"></i>
                                     <span x-text="fetching ? 'Scanning Web...' : 'Scan Web Live'"></span>
                                 </button>
@@ -2345,7 +2424,7 @@ Query Params:
                     <div class="mt-3.5 flex flex-wrap items-center justify-between gap-2.5">
                         <div
                             x-pill="filterStatus"
-                            class="relative inline-flex flex-wrap gap-1 rounded-full border border-slate-700/60 bg-[#101722] p-1"
+                            class="clay-inset relative inline-flex flex-wrap gap-1 rounded-full p-1"
                         >
                             <div
                                 data-layout-pill
@@ -2368,23 +2447,23 @@ Query Params:
                             <button
                                 type="button"
                                 @click="filterMatchOnly = !filterMatchOnly"
-                                :class="filterMatchOnly ? 'border-amber-400/50 bg-amber-400/20 text-amber-200' : 'border-slate-700 bg-[#101722] text-slate-300 hover:text-white'"
-                                class="btn-framer inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-semibold cursor-pointer"
+                                :class="filterMatchOnly ? 'border-amber-400/50 text-amber-200' : 'text-slate-300 hover:text-white'"
+                                class="clay-pill inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold cursor-pointer"
                             >
                                 <i class="fa-solid fa-star text-[10px] text-amber-400"></i>
                                 <span>Match Skill (<span x-text="superMatchCount"></span>)</span>
                             </button>
-                            <input x-model="searchQuery" type="text" placeholder="Filter keyword (laravel, api...)" class="w-full sm:w-48 rounded-full border border-slate-700 bg-[#101722] px-3.5 py-1.5 text-xs text-white placeholder:text-slate-500 focus:border-amber-400 focus:outline-none">
+                            <input x-model="searchQuery" type="text" placeholder="Filter keyword (laravel, api...)" class="clay-inset w-full sm:w-48 rounded-full px-3.5 py-1.5 text-xs text-white placeholder:text-slate-500 focus:border-emerald-400/50 focus:outline-none">
                         </div>
                     </div>
 
-                    {{-- Multi-Source Web Pills --}}
+                    {{-- Multi-Source Web Clay Pills --}}
                     <div class="mt-2.5 flex flex-wrap items-center gap-1.5">
                         <button
                             type="button"
                             @click="filterSource = 'all'"
-                            :class="filterSource === 'all' ? 'border-amber-400/50 bg-amber-400/15 text-amber-300' : 'border-slate-800 bg-[#101722]/70 text-slate-400 hover:text-slate-200'"
-                            class="rounded-full border px-2.5 py-0.5 text-[11px] font-semibold transition cursor-pointer"
+                            :class="filterSource === 'all' ? 'border-emerald-400/50 text-[#34D399]' : 'text-slate-400 hover:text-slate-200'"
+                            class="clay-pill rounded-full px-3 py-1 text-[11px] font-semibold cursor-pointer"
                         >
                             Semua Sumber
                         </button>
@@ -2392,8 +2471,8 @@ Query Params:
                             <button
                                 type="button"
                                 @click="filterSource = src"
-                                :class="filterSource === src ? 'border-amber-400/50 bg-amber-400/15 text-amber-300' : 'border-slate-800 bg-[#101722]/70 text-slate-400 hover:text-slate-200'"
-                                class="rounded-full border px-2.5 py-0.5 text-[11px] font-medium transition cursor-pointer"
+                                :class="filterSource === src ? 'border-emerald-400/50 text-[#34D399]' : 'text-slate-400 hover:text-slate-200'"
+                                class="clay-pill rounded-full px-3 py-1 text-[11px] font-medium cursor-pointer"
                             >
                                 <span x-text="src"></span>
                                 <span class="ml-1 font-mono text-[10px] opacity-75" x-text="`(${countBySource(src)})`"></span>
@@ -2536,11 +2615,11 @@ Query Params:
                     </div>
                 </div>
 
-                {{-- RIGHT (4 COLS): PIPELINE TIMELINE + FILTER SKILL & WA ALERT SETTINGS --}}
+                {{-- RIGHT (4 COLS): PIPELINE TIMELINE + 3D DONUT CHART & FILTER WA --}}
                 <div
                     data-motion-reveal
                     data-delay="90"
-                    class="framer-card xl:col-span-4 flex h-full flex-col rounded-2xl border border-slate-700/50 bg-[#182230]/90 p-5 backdrop-blur-xl shadow-xl space-y-4"
+                    class="clay-card framer-card xl:col-span-4 flex h-full flex-col rounded-3xl p-5 space-y-4"
                 >
                     <div class="flex items-start justify-between gap-2">
                         <div>
@@ -2548,8 +2627,8 @@ Query Params:
                             <h2 class="text-base font-bold text-white">Funnel Proyek &amp; Pitch Studio</h2>
                         </div>
                         <span
-                            :class="radarSettings.whatsapp_alerts_enabled ? 'border-emerald-500/40 bg-emerald-500/15 text-emerald-300' : 'border-slate-700 bg-slate-800 text-slate-400'"
-                            class="inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[10px] font-bold shrink-0"
+                            :class="radarSettings.whatsapp_alerts_enabled ? 'border-emerald-500/40 text-[#34D399]' : 'text-slate-400'"
+                            class="clay-pill inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[10px] font-bold shrink-0"
                         >
                             <i class="fa-brands fa-whatsapp"></i>
                             <span x-text="radarSettings.whatsapp_alerts_enabled ? 'Alert ON' : 'Alert OFF'"></span>
@@ -2558,7 +2637,7 @@ Query Params:
 
                     <div
                         x-pill="rightPanelTab"
-                        class="relative grid grid-cols-2 gap-1 rounded-full border border-slate-700/60 bg-[#101722] p-1 text-xs font-semibold"
+                        class="clay-inset relative grid grid-cols-2 gap-1 rounded-full p-1 text-xs font-semibold"
                     >
                         <div data-layout-pill aria-hidden="true" class="pointer-events-none absolute left-0 top-0 z-0 rounded-full bg-white shadow-md opacity-0"></div>
                         <button type="button" data-pill-value="pipeline" @click="rightPanelTab = 'pipeline'" :class="rightPanelTab === 'pipeline' ? 'text-slate-950' : 'text-slate-400 hover:text-white'" class="relative z-10 inline-flex items-center justify-center gap-1.5 rounded-full py-1.5 transition-colors cursor-pointer">
@@ -2571,35 +2650,55 @@ Query Params:
                         </button>
                     </div>
 
-                    {{-- SUBTAB 1: PIPELINE TIMELINE & PITCH STUDIO --}}
+                    {{-- SUBTAB 1: PIPELINE TIMELINE + 3D DONUT CHART & PITCH STUDIO --}}
                     <div x-show="rightPanelTab === 'pipeline'" class="flex-1 flex flex-col justify-between space-y-4">
-                        {{-- 4-Stage Pipeline Timeline --}}
-                        <div class="relative pl-5 space-y-2.5 text-xs">
-                            <div aria-hidden="true" class="pointer-events-none absolute left-2 top-2 bottom-2 w-0.5 rounded-full bg-gradient-to-b from-amber-400 via-sky-400 to-emerald-400"></div>
+                        <div class="grid grid-cols-1 gap-3.5 sm:grid-cols-12 items-center">
+                            {{-- 4-Stage Pipeline Timeline --}}
+                            <div class="sm:col-span-7 relative pl-5 space-y-2 text-xs">
+                                <div aria-hidden="true" class="pointer-events-none absolute left-2 top-2 bottom-2 w-0.5 rounded-full bg-gradient-to-b from-amber-400 via-sky-400 to-[#34D399]"></div>
 
-                            <button type="button" @click="filterStatus = 'new'" class="relative flex w-full items-center justify-between rounded-xl border border-slate-800 bg-[#101722]/85 px-3 py-2 text-left hover:border-amber-400/50 transition cursor-pointer">
-                                <span aria-hidden="true" class="absolute -left-[1.08rem] h-2.5 w-2.5 rounded-full bg-amber-400 shadow-[0_0_8px_rgba(251,191,36,0.75)]"></span>
-                                <span class="font-semibold text-slate-200">1. Radar Masuk</span>
-                                <span class="font-mono font-extrabold text-amber-300" x-text="countByStatus('new')"></span>
-                            </button>
-                            <button type="button" @click="filterStatus = 'applied'" class="relative flex w-full items-center justify-between rounded-xl border border-slate-800 bg-[#101722]/85 px-3 py-2 text-left hover:border-sky-400/50 transition cursor-pointer">
-                                <span aria-hidden="true" class="absolute -left-[1.08rem] h-2.5 w-2.5 rounded-full bg-sky-400"></span>
-                                <span class="font-semibold text-slate-200">2. Sudah Apply</span>
-                                <span class="font-mono font-extrabold text-sky-300" x-text="countByStatus('applied')"></span>
-                            </button>
-                            <button type="button" @click="filterStatus = 'interview'" class="relative flex w-full items-center justify-between rounded-xl border border-slate-800 bg-[#101722]/85 px-3 py-2 text-left hover:border-emerald-400/50 transition cursor-pointer">
-                                <span aria-hidden="true" class="absolute -left-[1.08rem] h-2.5 w-2.5 rounded-full bg-emerald-400"></span>
-                                <span class="font-semibold text-slate-200">3. Interview</span>
-                                <span class="font-mono font-extrabold text-emerald-400" x-text="countByStatus('interview')"></span>
-                            </button>
-                            <div class="relative flex w-full items-center justify-between rounded-xl border border-slate-800 bg-[#101722]/85 px-3 py-2">
-                                <span aria-hidden="true" class="absolute -left-[1.08rem] h-2.5 w-2.5 rounded-full bg-white"></span>
-                                <span class="font-semibold text-white">4. Deal Selesai</span>
-                                <span class="font-mono font-extrabold text-white" x-text="dealCount"></span>
+                                <button type="button" @click="filterStatus = 'new'" class="clay-inset relative flex w-full items-center justify-between rounded-xl px-3 py-2 text-left hover:border-amber-400/40 transition cursor-pointer">
+                                    <span aria-hidden="true" class="absolute -left-[1.08rem] h-2.5 w-2.5 rounded-full bg-amber-400 shadow-[0_0_8px_rgba(251,191,36,0.75)]"></span>
+                                    <span class="font-semibold text-slate-200">1. Radar Masuk</span>
+                                    <span class="font-mono font-extrabold text-amber-300" x-text="countByStatus('new')"></span>
+                                </button>
+                                <button type="button" @click="filterStatus = 'applied'" class="clay-inset relative flex w-full items-center justify-between rounded-xl px-3 py-2 text-left hover:border-sky-400/40 transition cursor-pointer">
+                                    <span aria-hidden="true" class="absolute -left-[1.08rem] h-2.5 w-2.5 rounded-full bg-sky-400"></span>
+                                    <span class="font-semibold text-slate-200">2. Sudah Apply</span>
+                                    <span class="font-mono font-extrabold text-sky-300" x-text="countByStatus('applied')"></span>
+                                </button>
+                                <button type="button" @click="filterStatus = 'interview'" class="clay-inset relative flex w-full items-center justify-between rounded-xl px-3 py-2 text-left hover:border-emerald-400/40 transition cursor-pointer">
+                                    <span aria-hidden="true" class="absolute -left-[1.08rem] h-2.5 w-2.5 rounded-full bg-[#34D399]"></span>
+                                    <span class="font-semibold text-slate-200">3. Interview</span>
+                                    <span class="font-mono font-extrabold text-[#34D399]" x-text="countByStatus('interview')"></span>
+                                </button>
+                                <div class="clay-inset relative flex w-full items-center justify-between rounded-xl px-3 py-2">
+                                    <span aria-hidden="true" class="absolute -left-[1.08rem] h-2.5 w-2.5 rounded-full bg-white"></span>
+                                    <span class="font-semibold text-white">4. Deal Selesai</span>
+                                    <span class="font-mono font-extrabold text-white" x-text="dealCount"></span>
+                                </div>
+                            </div>
+
+                            {{-- Tactile 3D Clay Donut Chart --}}
+                            <div class="sm:col-span-5 flex flex-col items-center justify-center">
+                                <div
+                                    :style="funnelDonutStyle"
+                                    class="relative flex h-28 w-28 items-center justify-center rounded-full shadow-[8px_10px_20px_rgba(6,10,15,0.65),-4px_-4px_10px_rgba(45,58,75,0.25),inset_2px_2px_4px_rgba(255,255,255,0.22)]"
+                                >
+                                    <div class="clay-card flex h-16 w-16 flex-col items-center justify-center rounded-full text-center">
+                                        <span class="text-base font-extrabold leading-none text-white" x-text="jobs.length"></span>
+                                        <span class="mt-0.5 text-[9px] font-semibold uppercase tracking-wider text-slate-400">Proyek</span>
+                                    </div>
+                                </div>
+                                <div class="mt-2.5 flex items-center gap-2 text-[9px] text-slate-400">
+                                    <span class="inline-flex items-center gap-1"><span class="h-1.5 w-1.5 rounded-full bg-[#34D399]"></span>New</span>
+                                    <span class="inline-flex items-center gap-1"><span class="h-1.5 w-1.5 rounded-full bg-sky-400"></span>Apply</span>
+                                    <span class="inline-flex items-center gap-1"><span class="h-1.5 w-1.5 rounded-full bg-amber-400"></span>Intv</span>
+                                </div>
                             </div>
                         </div>
 
-                        <div class="flex-1 flex flex-col justify-between rounded-xl border border-slate-800 bg-[#101722]/80 p-3.5 space-y-3">
+                        <div class="clay-inset flex-1 flex flex-col justify-between rounded-2xl p-3.5 space-y-3">
                             <div class="space-y-2">
                                 <span class="block text-xs font-bold text-white">Gaya Template Pitch</span>
                                 <div
@@ -2672,16 +2771,17 @@ Query Params:
                         </div>
 
                         <div class="flex gap-2 pt-1">
-                            <button type="submit" :disabled="savingSettings" class="btn-framer btn-sheen inline-flex flex-1 items-center justify-center gap-1.5 rounded-full bg-white px-3 py-2 text-xs font-bold text-slate-950 hover:bg-slate-100 disabled:opacity-50 cursor-pointer">
+                            <button type="submit" :disabled="savingSettings" class="clay-pill-white inline-flex flex-1 items-center justify-center gap-1.5 rounded-full px-3 py-2 text-xs font-bold disabled:opacity-50 cursor-pointer">
                                 <i class="fa-solid fa-floppy-disk text-[11px]"></i>
                                 <span x-text="savingSettings ? 'Menyimpan...' : 'Simpan Filter'"></span>
                             </button>
-                            <button type="button" @click="sendTestRadarAlert()" :disabled="testingAlert" class="btn-framer inline-flex items-center justify-center gap-1.5 rounded-full border border-emerald-500/40 bg-emerald-500/15 px-3 py-2 text-xs font-semibold text-emerald-300 hover:bg-emerald-500/25 disabled:opacity-50 cursor-pointer">
+                            <button type="button" @click="sendTestRadarAlert()" :disabled="testingAlert" class="clay-pill inline-flex items-center justify-center gap-1.5 rounded-full border-emerald-500/35 px-3 py-2 text-xs font-semibold text-[#34D399] disabled:opacity-50 cursor-pointer">
                                 <i class="fa-brands fa-whatsapp text-xs"></i>
                                 <span x-text="testingAlert ? 'Mengirim...' : 'Test WA'"></span>
                             </button>
                         </div>
                     </form>
+                </div>
                 </div>
             </section>
             </div>
@@ -3706,6 +3806,20 @@ Query Params:
             },
             countByStatus(status) {
                 return this.jobs.filter(job => job.status === status).length;
+            },
+            get funnelDonutStyle() {
+                const n = this.countByStatus('new');
+                const a = this.countByStatus('applied');
+                const i = this.countByStatus('interview');
+                const d = Number(this.dealCount || 0);
+                const total = n + a + i + d;
+                if (total <= 0) {
+                    return 'background: conic-gradient(#243141 0deg 360deg);';
+                }
+                const p1 = (n / total) * 360;
+                const p2 = p1 + (a / total) * 360;
+                const p3 = p2 + (i / total) * 360;
+                return `background: conic-gradient(#34d399 0deg ${p1}deg, #38bdf8 ${p1}deg ${p2}deg, #fbbf24 ${p2}deg ${p3}deg, #f8fafc ${p3}deg 360deg);`;
             },
             async copyFollowUp(job) {
                 const followUpText = `Hi! Just following up politely on my earlier application for "${job.title}". Still very interested and available to start right away if you're currently reviewing candidates. Happy to share any quick demos or answer questions!`;
