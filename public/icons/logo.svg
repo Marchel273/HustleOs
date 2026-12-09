@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" fill="none">
+    <defs>
+        <linearGradient id="hos-bg" x1="10%" y1="5%" x2="90%" y2="95%">
+            <stop offset="0%" stop-color="#222933" />
+            <stop offset="100%" stop-color="#0B0E14" />
+        </linearGradient>
+        <radialGradient id="hos-mint-glow" cx="68%" cy="54%" r="44%">
+            <stop offset="0%" stop-color="#2DD4BF" stop-opacity="0.38" />
+            <stop offset="55%" stop-color="#10B981" stop-opacity="0.12" />
+            <stop offset="100%" stop-color="#0B0E14" stop-opacity="0" />
+        </radialGradient>
+        <linearGradient id="hos-glass-border" x1="8%" y1="6%" x2="92%" y2="94%">
+            <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.28" />
+            <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.08" />
+            <stop offset="100%" stop-color="#2DD4BF" stop-opacity="0.28" />
+        </linearGradient>
+        <linearGradient id="hos-left-pillar" x1="25%" y1="0%" x2="75%" y2="100%">
+            <stop offset="0%" stop-color="#FFFFFF" />
+            <stop offset="55%" stop-color="#E2E8F0" />
+            <stop offset="100%" stop-color="#94A3B8" />
+        </linearGradient>
+        <linearGradient id="hos-right-pillar" x1="25%" y1="0%" x2="75%" y2="100%">
+            <stop offset="0%" stop-color="#CCFBF1" />
+            <stop offset="48%" stop-color="#5EEAD4" />
+            <stop offset="100%" stop-color="#2DD4BF" />
+        </linearGradient>
+        <linearGradient id="hos-ribbon" x1="12%" y1="84%" x2="90%" y2="16%">
+            <stop offset="0%" stop-color="#94A3B8" />
+            <stop offset="42%" stop-color="#FFFFFF" />
+            <stop offset="72%" stop-color="#99F6E4" />
+            <stop offset="100%" stop-color="#2DD4BF" />
+        </linearGradient>
+        <filter id="hos-glow" x="-30%" y="-30%" width="160%" height="160%">
+            <feGaussianBlur stdDeviation="10" result="blur" />
+            <feMerge>
+                <feMergeNode in="blur" />
+                <feMergeNode in="SourceGraphic" />
+            </feMerge>
+        </filter>
+        <mask id="hos-cutout-mask">
+            <rect width="512" height="512" fill="#FFFFFF" />
+            <path
+                d="M94 348C124 256 196 250 256 248C318 246 368 214 398 140"
+                stroke="#000000"
+                stroke-width="64"
+                stroke-linecap="round"
+                fill="none"
+            />
+        </mask>
+    </defs>
+
+    <!-- App Icon Obsidian Squircle Container -->
+    <rect x="12" y="12" width="488" height="488" rx="108" fill="url(#hos-bg)" />
+    <rect x="12" y="12" width="488" height="488" rx="108" fill="url(#hos-mint-glow)" />
+    <rect x="13.5" y="13.5" width="485" height="485" rx="106.5" stroke="url(#hos-glass-border)" stroke-width="3" />
+
+    <!-- Soft Mint-Cyan Aura Behind Right Pillar -->
+    <rect x="308" y="142" width="60" height="240" rx="14" fill="#2DD4BF" opacity="0.34" filter="url(#hos-glow)" />
+
+    <!-- Left & Right Pillars Sliced Cleanly by Negative-Space Cutout Mask -->
+    <g mask="url(#hos-cutout-mask)">
+        <rect x="148" y="132" width="54" height="248" rx="12" fill="url(#hos-left-pillar)" />
+        <rect x="310" y="132" width="54" height="248" rx="12" fill="url(#hos-right-pillar)" />
+    </g>
+
+    <!-- S-Curve Momentum Ribbon Swoosh -->
+    <path
+        d="M94 348C124 256 196 250 256 248C318 246 368 214 398 140"
+        stroke="url(#hos-ribbon)"
+        stroke-width="36"
+        stroke-linecap="round"
+        filter="url(#hos-glow)"
+    />
+    <path
+        d="M98 345C126 258 197 252 256 250C315 248 364 218 394 146"
+        stroke="#FFFFFF"
+        stroke-opacity="0.62"
+        stroke-width="7.5"
+        stroke-linecap="round"
+    />
+
+    <!-- Two 4-Point Sparkles at Upper-Right Tip -->
+    <path
+        d="M394 94L402.5 117.5L426 126L402.5 134.5L394 158L385.5 134.5L362 126L385.5 117.5L394 94Z"
+        fill="#ECFEFF"
+        filter="url(#hos-glow)"
+    />
+    <path
+        d="M428 76L432.2 87.8L444 92L432.2 96.2L428 108L423.8 96.2L412 92L423.8 87.8L428 76Z"
+        fill="#99F6E4"
+    />
+</svg>
