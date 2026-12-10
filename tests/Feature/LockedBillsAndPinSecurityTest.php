@@ -204,4 +204,33 @@ class LockedBillsAndPinSecurityTest extends TestCase
             'pin' => '0000',
         ])->assertStatus(429);
     }
+
+    public function test_trusted_proxy_headers_preserve_https_urls_for_custom_domain(): void
+    {
+        $this->postJson(route('security.pin.update'), [
+            'pin' => '2580',
+            'pin_confirmation' => '2580',
+        ])->assertOk();
+
+        $this->post(route('security.lock'))->assertRedirect(route('lock.show'));
+
+        $response = $this->withHeaders([
+            'Host' => 'hustle.example.com',
+            'X-Forwarded-Proto' => 'https',
+            'X-Forwarded-Host' => 'hustle.example.com',
+            'X-Forwarded-Port' => '443',
+        ])->get('http://hustle.example.com/');
+
+        $response->assertRedirect('https://hustle.example.com/lock');
+
+        $lockPage = $this->withHeaders([
+            'Host' => 'hustle.example.com',
+            'X-Forwarded-Proto' => 'https',
+            'X-Forwarded-Host' => 'hustle.example.com',
+            'X-Forwarded-Port' => '443',
+        ])->get('http://hustle.example.com/lock');
+
+        $lockPage->assertOk()
+            ->assertSee('action="https://hustle.example.com/lock/unlock"', false);
+    }
 }
