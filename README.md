@@ -1,58 +1,68 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# HustleOS Space — Personal Life & Hustle Dashboard (PWA)
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+**HustleOS Space** adalah dashboard produktivitas pribadi berbasis web & **Progressive Web App (PWA)** berdesain **Dark Tactile 3D Claymorphism** untuk membantu menjaga disiplin harian dalam satu tempat: menahan belanja impulsif, menjaga rutinitas dasar tanpa kebablasan main game, mencegah lupa membalas chat penting, dan memantau peluang proyek freelance web/backend secara otomatis.
 
-## About Laravel
+---
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Fitur Utama
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+### 1. Boot Preloader & Keamanan PIN Single-User (`/lock`)
+- **Preloader 4-Tahap:** Animasi logo monogram **H** dan tipografi **HustleOS** saat aplikasi pertama kali dibuka, lalu langsung diarahkan ke layar kunci.
+- **Kunci PIN 4–6 Digit:** Melindungi data keuangan, WhatsApp, dan freelance dengan pembatasan percobaan (*rate limit* 10 percobaan per menit), tombol **Kunci** cepat di header, serta pengaturan ubah/nonaktifkan PIN langsung dari workspace.
+- **Siap Reverse Proxy / Tunnel HTTPS:** Konfigurasi `trustProxies` siap diakses lewat domain HTTPS (seperti Cloudflare Tunnel) maupun lokal.
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+### 2. Portal Ekosistem & Command Hub (`/`)
+- **Beranda Portal:** Ringkasan dan akses cepat ke tiga modul inti (**Dashboard Keuangan**, **Dashboard WhatsApp**, dan **Dashboard Freelance**) dengan animasi transisi & *skeleton loading*.
+- **Aksi Cepat (`Ctrl + K`):** *Command palette* untuk berpindah modul, memicu putaran gabut, atau mencari aksi dalam sekali tekan.
+- **Installable PWA:** Dilengkapi `manifest.json` dan Service Worker (`sw.js`) agar bisa dipasang sebagai aplikasi *standalone* di desktop Windows maupun layar utama HP Android/iOS.
 
-## Learning Laravel
+### 3. Safe-to-Spend & Intelijen Keuangan (`/keuangan`)
+- **Jatah Harian Dinamis (`Safe-to-Spend`):** Menghitung batas aman pengeluaran per hari secara real-time berdasarkan sisa saldo bersih dibagi sisa hari pada siklus budget aktif, disertai indikator **Safe Mode** vs **Mode Rem** bila pengeluaran hari ini melampaui jatah.
+- **Tagihan Terkunci (*Locked Bills*):** Memisahkan alokasi tagihan wajib (kos, internet, listrik, dll.) supaya tidak ikut terhitung ke uang bebas harian.
+- **Wishlist Cooldown 48 Jam:** Menahan pembelian impulsif dengan *countdown* 48 jam sebelum tombol **Beli Sekarang** diaktifkan.
+- **Intelijen Keuangan:** Grafik tren pengeluaran 7 hari vs jatah aman, **Simulator Anti-Boros** (*"Kalau Beli Ini, Jatah Besok Jadi Berapa?"*), kalkulator daya tahan saldo **m-Banking**, serta timeline siklus & arus kas.
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+### 4. Anchor Rutinitas & Activity Gabut *(Tersedia di Semua Dashboard)*
+- **Anchor Rutinitas:** 3 checklist harian cepat (*Mandi*, *Makan Siang*, *Makan Malam*) lengkap dengan progress bar harian di Hero Banner dan Sidebar.
+- **Activity Gabut Roulette + Barter Waktu Game:** Memilih misi fokus 15–25 menit secara acak beserta timer (*Mulai / Jeda / Reset*) dan bonus reward waktu main game. Memiliki aturan pintar yang memprioritaskan saran *apply* saat masih ada lowongan proyek baru.
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+### 5. Dashboard WhatsApp — Reply Queue & Bot 2-Arah (`/whatsapp`)
+- **Anti-Lupa Chat (`Reply Queue`):** Input cepat nama kontak/grup & nomor WA dengan prioritas **Klien** (selalu tampil paling atas) vs **Normal**, filter antrean (*Semua*, *Klien*, *Bisa Balas Langsung*), sinkronisasi live, serta tombol buka langsung ke **WA Web**.
+- **Webhook MacroDroid:** Endpoint `/api/whatsapp/webhook` untuk meneruskan notifikasi pesan masuk dari HP langsung ke daftar antrean.
+- **Integrasi WAHA (Docker Opsional):** Koneksi WhatsApp via Scan QR / Pairing Code, balas chat langsung dari web, serta pengaturan **Chatbot Rules & AFK Mode** (*auto-reply* berbasis kata kunci & cooldown).
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+### 6. Multi-Source Freelance Radar & Pitch Studio (`/freelance`)
+- **Auto-Fetch & Monitor Web Real-Time:** Mengambil lowongan web, Laravel, PHP, API, backend, frontend, dan fullstack secara paralel dari **7 sumber publik**: `Reddit r/forhire`, `RemoteOK`, `Remotive`, `Jobicy`, `Himalayas`, `We Work Remotely`, dan `Freelancer.com` (`php artisan jobs:fetch` dijadwalkan setiap 5 menit via Laravel Scheduler + tombol **Scan Web Live**).
+- **4 Kartu KPI & Funnel 3D:** Ringkasan jumlah *Total Radar*, *Match Skill*, *Sudah Apply*, dan *Interview* lengkap dengan visualisasi *Funnel Proyek* dan *Donut Chart* 3D.
+- **Pitch Studio & Follow-Up Reminder:** *One-click* salin template pitch (*Direct*, *Laravel*, *Singkat*) yang otomatis membuka link lowongan dan mengubah status menjadi `applied`, pengingat *follow-up* untuk lamaran yang belum dibalas, serta dukungan alert WhatsApp otomatis untuk lowongan yang cocok.
 
-## Agentic Development
+---
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+## Tech Stack
+
+- **Laravel 13** (PHP 8.3)
+- **MySQL**
+- **Blade Templates**
+- **Tailwind CSS v4** (Vite)
+- **Alpine.js**
+- **PWA** (`manifest.json` & Service Worker)
+- **WAHA Docker** *(opsional untuk fitur QR & bot WhatsApp 2-arah)*
+
+---
+
+## Menjalankan Secara Lokal (Ringkas)
 
 ```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+composer install
+npm install
+cp .env.example .env
+php artisan key:generate
+# Sesuaikan konfigurasi database MySQL (DB_*) di .env
+php artisan migrate --seed
+npm run build
+php artisan serve --host=0.0.0.0 --port=8000
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
-
-## Contributing
-
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
-
-## Code of Conduct
-
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
-
-## Security Vulnerabilities
-
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
-
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+Opsional:
+- Jalankan `php artisan schedule:work` untuk penjadwalan otomatis `jobs:fetch` setiap 5 menit.
+- Jalankan `docker compose up -d` jika ingin mengaktifkan container WAHA (`WAHA_BASE_URL`, `WAHA_API_KEY`, dan `WHATSAPP_WEBHOOK_TOKEN` di `.env`).
